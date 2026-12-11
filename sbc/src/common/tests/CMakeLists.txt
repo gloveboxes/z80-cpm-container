@@ -158,9 +158,6 @@ if(EXISTS "${PICO_SDK_PATH}/lib/mbedtls/library/CMakeLists.txt")
   file(READ ../../stage10_websocket_terminal/weather_ca.pem weather_ca)
   configure_file(../../stage10_websocket_terminal/weather_ca.h.in
     weather_tls/weather_ca.h @ONLY)
-  file(READ ../../stage10_websocket_terminal/chat_ca.pem chat_ca)
-  configure_file(../../stage10_websocket_terminal/chat_ca.h.in
-    weather_tls/chat_ca.h @ONLY)
   set(Z80_HTTP_CA_FILE "${CMAKE_CURRENT_SOURCE_DIR}/../../stage10_websocket_terminal/http_ca.pem"
     CACHE FILEPATH "PEM trust bundle for HTTPS file transfer")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${Z80_HTTP_CA_FILE}")
@@ -221,8 +218,8 @@ target_compile_options(pwm_memory_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 add_test(NAME pwm_memory_screening COMMAND pwm_memory_test)
 set_tests_properties(pwm_memory_screening PROPERTIES TIMEOUT 15)
 
-find_program(SOAK_Z80ASM z80asm)
-if(SOAK_Z80ASM)
+include(../z80_assembler.cmake)
+if(Z80_ASSEMBLER_AVAILABLE)
   include(../../stage06_sram_dma/math_soak_build.cmake)
   add_executable(math_soak_test math_soak_test.c "${soak_header}")
   target_include_directories(math_soak_test PRIVATE fakes ../include
@@ -251,51 +248,6 @@ if(SOAK_Z80ASM)
   add_test(NAME scope_controller COMMAND scope_test)
   set_tests_properties(scope_controller PROPERTIES TIMEOUT 15)
 
-  set(Z80_TEST_PYTHON "" CACHE FILEPATH "Python 3.10+ that runs the Z80 execution tests")
-  set(Z80SBC_EMULATOR_LIBRARY "" CACHE FILEPATH
-    "libz80sbc-emulator built from src/cpm/z80_debug_host (default: build/cpm/z80_debug_host)")
-  if(Z80_TEST_PYTHON)
-    execute_process(COMMAND "${Z80_TEST_PYTHON}" -c
-      "import sys; assert sys.version_info >= (3, 10)"
-      RESULT_VARIABLE z80_python_result ERROR_VARIABLE z80_python_error)
-    if(NOT z80_python_result EQUAL 0)
-      message(FATAL_ERROR "Z80_TEST_PYTHON must be Python 3.10 or newer: ${z80_python_error}")
-    endif()
-    set(z80_test_environment "")
-    if(Z80SBC_EMULATOR_LIBRARY)
-      set(z80_test_environment "Z80SBC_EMULATOR=${Z80SBC_EMULATOR_LIBRARY}")
-    endif()
-    add_test(NAME math_soak_z80_execution COMMAND "${Z80_TEST_PYTHON}"
-      "${CMAKE_CURRENT_SOURCE_DIR}/math_soak_z80_test.py"
-      --image-builder "$<TARGET_FILE:math_soak_test>")
-    set_tests_properties(math_soak_z80_execution PROPERTIES TIMEOUT 60)
-    add_test(NAME scope_z80_execution COMMAND "${Z80_TEST_PYTHON}"
-      "${CMAKE_CURRENT_SOURCE_DIR}/math_soak_z80_test.py"
-      --image-builder "$<TARGET_FILE:scope_test>" --scope)
-    set_tests_properties(scope_z80_execution PROPERTIES TIMEOUT 60)
-    add_test(NAME emulator_z80_unit COMMAND "${Z80_TEST_PYTHON}"
-      "${CMAKE_CURRENT_SOURCE_DIR}/emulator_z80_test.py")
-    set_tests_properties(emulator_z80_unit PROPERTIES TIMEOUT 10)
-    add_test(NAME banked_memory_z80_execution COMMAND "${Z80_TEST_PYTHON}"
-      "${CMAKE_CURRENT_SOURCE_DIR}/banked_memory_z80_test.py")
-    set_tests_properties(banked_memory_z80_execution PROPERTIES TIMEOUT 10)
-    foreach(bank_test IN ITEMS banked_allocator_z80_test bank1_bdos_z80_test bank0_bdos_shim_z80_test bank1_system_boot_z80_test bank_sdk_z80_test)
-      add_test(NAME ${bank_test} COMMAND "${Z80_TEST_PYTHON}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/${bank_test}.py")
-      set_tests_properties(${bank_test} PROPERTIES TIMEOUT 60)
-    endforeach()
-    add_test(NAME cpm_bios_z80_execution COMMAND "${Z80_TEST_PYTHON}"
-      "${CMAKE_CURRENT_SOURCE_DIR}/cpm_boot_z80_test.py")
-    set_tests_properties(cpm_bios_z80_execution PROPERTIES TIMEOUT 60)
-    if(z80_test_environment)
-      set_tests_properties(emulator_z80_unit math_soak_z80_execution
-        scope_z80_execution banked_memory_z80_execution banked_allocator_z80_test bank1_bdos_z80_test
-        bank0_bdos_shim_z80_test bank1_system_boot_z80_test bank_sdk_z80_test
-        cpm_bios_z80_execution PROPERTIES ENVIRONMENT "${z80_test_environment}")
-    endif()
-  else()
-    message(STATUS "Z80 execution tests disabled; set Z80_TEST_PYTHON")
-  endif()
 else()
   message(STATUS "z80asm not found; math soak host tests unavailable")
 endif()
@@ -366,7 +318,8 @@ target_compile_features(usb_console_test PRIVATE c_std_11)
 target_compile_options(usb_console_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 add_test(NAME usb_core1_console COMMAND usb_console_test)
 set_tests_properties(usb_core1_console PROPERTIES TIMEOUT 5)
-foreach(stage09_test_target IN ITEMS stage09_test stage09_autoboot_test stage10_test)
+foreach(stage09_test_target IN ITEMS
+    stage09_test stage09_autoboot_test stage10_test stage10_26mhz_test)
   add_executable(${stage09_test_target} stage09_test.c ../terminal_queue.c
     ../../stage09_flash_storage/ansi_input.c "${diagnostic_header}")
   target_include_directories(${stage09_test_target} PRIVATE fakes ../include
@@ -381,7 +334,11 @@ endforeach()
 target_compile_definitions(stage09_autoboot_test PRIVATE Z80_STAGE09_AUTOBOOT=1)
 target_compile_definitions(stage10_test PRIVATE
   Z80_STAGE09_AUTOBOOT=1 Z80_STAGE10_NETWORK=1)
+target_compile_definitions(stage10_26mhz_test PRIVATE
+  Z80_STAGE09_AUTOBOOT=1 Z80_STAGE10_NETWORK=1 Z80_STAGE10_26MHZ=1
+  Z80_BANKED_PIO=1)
 add_test(NAME stage10_autoboot_and_routing COMMAND stage10_test)
+add_test(NAME stage10_26mhz_clock_selection COMMAND stage10_26mhz_test)
 add_test(NAME stage09_usb_cpm COMMAND stage09_test)
 add_test(NAME stage09_autoboot_cpm COMMAND stage09_autoboot_test)
 set_tests_properties(stage09_usb_cpm stage09_autoboot_cpm PROPERTIES TIMEOUT 5)

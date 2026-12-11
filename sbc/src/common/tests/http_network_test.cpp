@@ -62,6 +62,21 @@ altcp_pcb *altcp_tcp_new_ip_type(u8_t type) {
   test_pcb = {};
   return test_allocate ? &test_pcb : nullptr;
 }
+static unsigned test_session_gets, test_session_frees;
+static int test_session_next = 1, test_session_offered;
+void altcp_tls_init_session(altcp_tls_session *s) { s->id = 0; }
+err_t altcp_tls_get_session(altcp_pcb *p, altcp_tls_session *s) {
+  assert(test_locks && p == &test_pcb && test_tls);
+  s->id = test_session_next++;
+  ++test_session_gets;
+  return ERR_OK;
+}
+err_t altcp_tls_set_session(altcp_pcb *p, altcp_tls_session *s) {
+  assert(test_locks && p == &test_pcb && test_tls && s->id);
+  test_session_offered = s->id;
+  return ERR_OK;
+}
+void altcp_tls_free_session(altcp_tls_session *s) { assert(s->id); s->id = 0; ++test_session_frees; }
 void *altcp_tls_context(altcp_pcb *pcb) { assert(pcb == &test_pcb); return &test_ssl; }
 int mbedtls_ssl_set_hostname(mbedtls_ssl_context *ssl, const char *host) {
   assert(ssl == &test_ssl && std::string(host) == test_host);
@@ -206,6 +221,22 @@ int main() {
   fragment("HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello");
   service(); drain();
   assert(output == "hello" && status() == HTTP_EOF && !client && !pending);
+
+  /* The next HTTPS request to the same host:port resumes the saved session;
+   * a failed handshake drops it so a rejected session is not offered again. */
+  assert(test_session_gets == 1 && test_session_offered == 0);
+  request();
+  assert(test_session_offered == 1);
+  cyw43_arch_lwip_begin();
+  test_pcb.connected(test_pcb.arg, &test_pcb, ERR_ABRT);
+  cyw43_arch_lwip_end();
+  service();
+  assert(test_session_frees == 1);
+  test_session_offered = 0;
+  request();
+  assert(test_session_offered == 0);
+  handshake();
+  assert(test_session_gets == 2);
 
   /* TLS can deliver headers and then a final body fragment before the normal
    * worker runs. Accept both without asking TLS to retry the last plaintext

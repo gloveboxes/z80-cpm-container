@@ -2,7 +2,7 @@
 
 `native/` holds the four checked-in drive images. Each is exactly 524,288
 bytes (128 tracks of 32 records of 128 bytes), the same format the Pico flash
-slots and the host emulator use, so no conversion step exists.
+slots and the host emulator use.
 
 | Flash drive | Image | Contents |
 | ---: | --- | --- |
@@ -18,34 +18,64 @@ session images and save them with `save_session_disk.py`.
 
 The CP/M files originate from the Altair 8800 disk archive at
 <https://github.com/companje/Altair8800/tree/master/data>; its license is in
-`native/LICENSE`. Drive A's system tracks still carry Altair-specific content,
-so provision `build/cpm/drive_a_cpm63k-z80.img`, never the checked-in image.
+`native/LICENSE`. Drive A's system tracks are rebuilt from this checkout before
+use; provision `build/cpm/drive_a_cpm63k-z80.img`, never the checked-in image.
+
+## Copying ESP32 application disks
+
+From the ESP32 Altair project's `Apps` directory, build its applications and
+copy the four disks directly into this project's `native/` directory:
+
+```sh
+pwsh ./build-all.ps1 -c /path/to/Z80ROMlessSBC/src/disks/native
+```
+
+Use `-CloneOnly -c ...` to copy the current disks without rebuilding them.
+The destination directory must exist. Copying replaces all four checked-in
+images, including D's database; keep wanted file changes before copying.
+Stop the ESP32 and SBC emulators before building or copying disks.
+
+`native/` is the single disk source for **Run interactive CP/M emulator**,
+**Refresh CP/M container and session disks**, and every Pico image/flash task.
+After copying, run the emulator or **Flash Pico - All disks (A-D)** directly.
+Both use the same builder: validate the four disks, patch A with this checkout's
+CP/M, BDOS, BIOS and AUTORUN, and copy B-D unchanged. No import task is needed.
+Applications must use the SBC port map and supported services.
+
+The emulator writes prepared copies in `build/cpm-session/`; the all-disks
+flash task writes prepared copies in `build/cpm-disk-update/` before deployment.
+Neither preparation changes `native/`. Flashing requires explicit confirmation
+and safe power sequencing; it replaces A-D and their matching boot package
+without backups, preserving Pico firmware and ENV.
 
 ## Building images
 
 Run the CP/M image builder to replace Drive A's two system tracks with
 sequential CCP/BDOS records, the board-native BIOS, and a disabled native
 auto-run configuration record. The builder also replaces user 0's `AUTORUN.COM`
-with the native utility; it requires Python 3.9+, `z80asm`, and `cpmtools`
-(`cpmcp` and `cpmrm`):
+with the native utility. On macOS, the cached Apple container supplies
+`z80asm` and `cpmtools` (`cpmcp` and `cpmrm`):
 
 ```sh
-python3 src/cpm/build_images.py --output-dir build/cpm
+python3 scripts/z80_container.py images --output-dir build/cpm
 ```
 
-Drives C and D are copied unchanged. Drive B receives the current
-banked-memory example binaries (`ALLOCPRF`, `BANKED`, `MEMPERF`, `PRIMEBK1`,
-and `DATA.LIB`/`DATATEST.COM` when both are built). Supplying Stage 10's
-firmware binary also creates a complete fixed-layout flash image:
+Drives B, C and D are copied unchanged. Supplying Stage 10's firmware binary
+also creates a complete fixed-layout flash image:
 
 ```sh
-python3 src/cpm/build_images.py \
+python3 scripts/z80_container.py images \
   --firmware build/src/stage10_websocket_terminal/z80_stage10_websocket_terminal.bin \
   --output-dir build/cpm
 ```
 
-CMake runs the same builder and rebuilds the CP/M images when any `native/`
-image, the builder, or the geometry changes.
+On macOS CMake runs the image builder in Apple Container. Other hosts require
+Python 3.9+, `z80asm` and `cpmtools`. CMake rebuilds the CP/M images when
+any `native/` image, the builder, or the geometry changes.
+The builder checks exact disk sizes and uses `fsck.cpm -n` to validate source
+and prepared filesystems before writing outputs. Validation failure stops the
+task before output replacement or flashing. Filesystem checks do not establish
+application behavior.
 
 Native auto-run settings occupy only drive A's final reserved system record
 (LBA 63, image offset `0x1F80`), outside the filesystem and boot code.
@@ -55,17 +85,11 @@ format, and boot-time recovery bypass.
 
 ## Keeping the checked-in images current
 
-Interactive emulator sessions write to `build/cpm/drive_*.img`, which
-`build_images.py` regenerates from `native/`. After the session ends, run
+Interactive emulator sessions write to `build/cpm-session/drive_*.img`, which
+the container launcher regenerates from `native/`. After the session ends, run
 `python3 src/disks/save_session_disk.py D` (or `A`, `B`, `C`) to store the
 modified image in `native/`, then commit it. Drive A keeps only its file
 changes, because its system tracks are rebuilt.
-
-After rebuilding the banked-memory examples, run
-`python3 src/disks/refresh_drive_b.py` to install them into
-`native/drive_b_bdsc.img` and remove the retired `SPREADS`, `SPRDHOST` and
-`LIBHOST` files. `test_native_disks.py` fails if drive B and the examples
-differ.
 
 ## Selective flashing without backups
 
@@ -103,9 +127,6 @@ warm-boot records.
 
 ## BIOS
 
-The checked-in Drive A files were created under an Altair BIOS with the DPB
-`SPT=32, BSH=4, BLM=15, EXM=0, DSM=149, DRM=63, AL0=0xC0, CKS=16, OFF=2`.
-The image builder installs a replacement BIOS for terminal ports `0x00`-`0x01`
-and disk ports `0x10`-`0x14`, with the final geometry sourced from
-`geometry.py`. See `src/cpm/README.md` for the recovered CP/M memory map and
-boot-package details.
+The image builder installs the current BIOS for terminal ports `0x00`-`0x01`
+and disk ports `0x10`-`0x14`, using the native geometry in `geometry.py`.
+See `src/cpm/README.md` for the CP/M memory map and boot-package details.

@@ -2,7 +2,6 @@
 #include "dcc_debug_terminal_input.h"
 #include "sbc_disk.h"
 
-#include "PortDrivers/chat_io.h"
 #include "PortDrivers/environment_io.h"
 #include "PortDrivers/host_files_io.h"
 #include "PortDrivers/host_http_io.h"
@@ -106,7 +105,6 @@ static void adapter_close(void *context)
     interrupt_timer_close();
     speaker_io_close();
     weather_io_close();
-    chat_io_close();
     host_http_io_close();
     host_files_close();
     environment_io_close();
@@ -160,7 +158,6 @@ int dcc_debug_io_adapter_init(const dcc_debug_io_adapter_config_t *config,
     environment_io_init(config->environment_file);
     z80_io_ports_init();
     host_http_io_init();
-    chat_io_init();
     weather_io_init();
     speaker_io_init(SPEAKER_IO_CLOCK_AUDIO);
     time_reset();

@@ -14,7 +14,6 @@
 
 #include "io_ports.h"
 
-#include "PortDrivers/chat_io.h"
 #include "PortDrivers/environment_io.h"
 #include "PortDrivers/host_files_io.h"
 #include "interrupt_timer.h"
@@ -76,13 +75,6 @@ void io_port_out(uint8_t port, uint8_t data)
             request_unit.len = weather_output(port, data, request_unit.buffer, sizeof(request_unit.buffer));
             break;
 
-        // Chat ports (OpenAI / compatible)
-        case 120:
-        case 121:
-        case 122:
-            chat_output(port, data, request_unit.buffer, sizeof(request_unit.buffer));
-            break;
-
         // Files ports (60, 61)
         case 60:
         case 61:
@@ -129,12 +121,6 @@ uint8_t io_port_in(uint8_t port)
                 return (uint8_t)request_unit.buffer[request_unit.count++];
             }
             return 0x00;
-
-        // Chat ports (OpenAI / compatible)
-        case 120:
-        case 123:
-        case 124:
-            return chat_input(port);
 
         // Files ports (60, 61)
         case 60:

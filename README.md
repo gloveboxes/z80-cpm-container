@@ -3,7 +3,7 @@
 An Apple-container runtime for the Z80 ROMless SBC emulator and its banked
 CP/M 2.2 system. It provides a console, browser terminal, host audio client and
 an isolated VS Code C debugging session. The source and disk snapshot are
-derived from Z80ROMlessSBC commit `27371e7549e89dfd4c980bd39685c7f09e4c1eb6`.
+derived from Z80ROMlessSBC commit `824664125254433e958408cf8043b44cb463ad8d`.
 The terminal UI and container integration originate in esp32-altair-8800.
 
 ## Requirements

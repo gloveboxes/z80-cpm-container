@@ -27,7 +27,7 @@ static uint8_t ascii(uint32_t cp) {
 typedef struct {
   const char *p, *end;
   z80_chat_stream_t *stream;
-  bool content_seen, provider_error;
+  bool content_seen, server_error;
 } json_t;
 
 static void whitespace(json_t *j) {
@@ -135,7 +135,7 @@ static bool value(json_t *j, unsigned depth, unsigned path) {
         if (path == 1 && strcmp(key, "choices") == 0) next = 2;
         if (path == 3 && strcmp(key, "delta") == 0) next = 4;
         if (path == 4 && strcmp(key, "content") == 0) next = 5;
-        if (path == 1 && strcmp(key, "error") == 0) j->provider_error = true;
+        if (path == 1 && strcmp(key, "error") == 0) j->server_error = true;
       }
       if (!value(j, depth + 1, next))
         return false;
@@ -233,8 +233,8 @@ static void event(z80_chat_stream_t *s) {
   whitespace(&j);
   if (j.p != j.end)
     s->error = "Trailing data in chat SSE JSON";
-  else if (j.provider_error)
-    s->error = "Provider reported a streaming error";
+  else if (j.server_error)
+    s->error = "Ollama server reported a streaming error";
 }
 
 static bool equal_ci(const char *a, const char *b) {
@@ -299,10 +299,9 @@ static void line(z80_chat_stream_t *s, uint8_t byte) {
         used != 12 || (s->line[used] && s->line[used] != ' '))
       s->error = "Invalid chat HTTP status";
     else if (s->status != 200)
-      s->error = s->status == 401 || s->status == 403 ?
-          "HTTP authentication rejected (401/403)" :
-          s->status == 429 ? "HTTP rate limit exceeded (429)" :
-          "Chat HTTP status is not 200";
+      s->error = s->status == 404 ?
+          "Model not found on the Ollama server (404)" :
+          "Ollama server HTTP status is not 200";
     s->phase = HEADERS;
   } else if (s->phase == HEADERS) {
     if (s->line_length)

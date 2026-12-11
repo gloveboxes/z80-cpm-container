@@ -3,7 +3,7 @@
 `z80sbc-io-adapter` is the project-owned, self-contained I/O-port library used
 by `z80-debug-host`. It combines the Z80 ROMless SBC native-disk protocol with
 the complete host-compatible adapter from
-`esp32-altair-8800/dcc_debug_io_adapter`: time, utility, weather, chat,
+`esp32-altair-8800/dcc_debug_io_adapter`: time, utility, weather,
 file-transfer, environment, interrupt-timer, shared-response, and terminal
 input support. The copied Altair sources retain their MIT license in
 [`LICENSE`](LICENSE).
@@ -69,20 +69,18 @@ the private file when present and otherwise copies the example to
 | 52 | IN/OUT | Interrupt-timer rate and status |
 | 60, 61 | IN/OUT | Host file-transfer protocol |
 | 71, 72 | IN/OUT | Text-file-backed environment store |
-| 120-124 | IN/OUT | OpenAI-compatible chat request, response, and status |
 | 200 | IN | Shared NUL-terminated response buffer |
 
 This mapping mirrors the authoritative switch in
 `esp32-altair-8800/port_drivers/io_ports.c`. The optional Sense HAT extensions
-from `altair_local` are intentionally excluded because they are not part of
-that firmware port map.
+from `altair_local` and the ESP32 chat ports 120-124 are excluded; chat is an
+Ollama service on the Pico firmware only.
 
 The adapter environment file must define `DRIVE_A` through `DRIVE_D`, each
-pointing to a 524,288-byte native image. The same file may contain `CHAT_*`,
-`OWM_*`, and CP/M environment values. Chat and weather use libcurl when CMake
-finds it; without libcurl their status/error interfaces remain available and
-report that network support is unavailable rather than returning fabricated
-data.
+pointing to a 524,288-byte native image. The same file may contain `OWM_*` and
+CP/M environment values. Weather uses libcurl when CMake finds it; without
+libcurl its status/error interface remains available and reports that network
+support is unavailable rather than returning fabricated data.
 
 ## ABI
 
@@ -119,13 +117,7 @@ A standalone Escape is emitted after a 30 ms grace period so it can be
 distinguished from the start of an ANSI sequence. These mappings are adapter
 policy; a generic host without this adapter passes terminal bytes through.
 
-## Direct use
+## Execution
 
-```sh
-./build/cpm/z80_debug_host/z80-debug-host --interpreter=mi \
-  --io-adapter ./build/cpm/dcc_io_adapter/libz80sbc-io-adapter.dylib \
-  --env-file ./path/to/session.env
-```
-
-Omit `--io-adapter` to run the generic debugger with unmapped input ports
-returning zero and output ports ignored.
+The shared Apple container provides the interactive debugger. See
+[interactive CP/M testing](../../../docs/docs/en/cpm-dcc/interactive.md).

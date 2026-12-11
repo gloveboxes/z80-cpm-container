@@ -84,8 +84,8 @@ int main(void) {
       "data: {\"choices\":[],\"usage\":{\"total_tokens\":12}}\n\n%s", headers, done);
   feed(wire, 7);
   assert(stream.done && !stream.error && strcmp(output, "right") == 0);
-  rejected("HTTP/1.1 401 Unauthorized\r\n\r\n");
-  rejected("HTTP/1.1 429 Too Many Requests\r\n\r\n");
+  rejected("HTTP/1.1 404 Not Found\r\n\r\n");
+  assert(strstr(stream.error, "Model not found"));
   rejected("HTTP/1.1 500 Error\r\n\r\n");
   rejected("HTTP/1.1 20 OK\r\n\r\n");
   rejected("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n{}");

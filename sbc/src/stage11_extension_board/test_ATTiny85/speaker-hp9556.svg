@@ -1,0 +1,999 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="735" viewBox="0 0 960 735" role="img" aria-labelledby="title description">
+  <!-- Generated with node scripts/build-stage11-speaker-layout.mjs -->
+  <title id="title">ATtiny85 speaker circuit on half a Jaycar HP9556</title>
+  <desc id="description">Top component layout with a speaker level trimpot and rows 10–20 reserved for a speaker. The copper underside is mirrored left-to-right and shows the factory copper, insulated jumpers and tinned-wire bridges. W3 attaches to the solder joint of R2 at O4.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #202c34; }
+    .title { font-size: 23px; font-weight: 700; }
+    .heading { font-size: 17px; font-weight: 700; }
+    .sub, .edge, .axis, .label, .external, .wire-label { font-size: 12px; }
+    .sub, .edge, .axis { fill: #45535a; }
+    .axis, .label, .external, .wire-label { font-weight: 650; }
+    .board { fill: #f5e2bb; stroke: #877355; }
+    .speaker-area { fill: #f6ecd0; stroke: #8b795a; stroke-dasharray: 5 4; }
+    .speaker-label { fill: #54452f; font-size: 13px; font-weight: 650; }
+    .snap { stroke: #877355; stroke-dasharray: 5 4; }
+    .mount { fill: #fff; stroke: #ad9470; }
+    .plain-hole { fill: #9a8060; }
+    .drill { fill: #fff5db; }
+    .supply { fill: #bd4c3c; }
+    .ground { fill: #39758d; }
+    .pair { fill: #af7b50; }
+    .track { stroke-width: 6; stroke-linecap: round; }
+    .track.supply { stroke: #bd4c3c; }
+    .track.ground { stroke: #39758d; }
+    .track.pair { stroke: #af7b50; }
+    .chip, .diode, .q-pin { fill: #25313b; }
+    .resistor { fill: #fcf3df; stroke: #8b6c48; }
+    .ceramic { fill: #a75422; stroke: #713713; }
+    .trimpot { fill: #275583; stroke: #203d56; }
+    .adjuster { fill: #faf5eb; stroke: #203d56; }
+    .pin, .socket-pin { fill: #faf5eb; stroke: #25313b; stroke-width: 1.5; }
+    .socket-pin { stroke: #d8e4e8; stroke-width: 1; }
+    .lead, .band { stroke: #33434a; stroke-width: 2; }
+    .band { stroke: #f5dfae; stroke-width: 4; }
+    .part-light, .part-dark { font-size: 11px; font-weight: 650; }
+    .part-light { fill: #fff; }
+    .callout { stroke: #29594c; stroke-width: 1.5; }
+    .wire-pad { fill: #eafaf2; stroke: #29594c; stroke-width: 2; }
+    .external { fill: #215345; }
+    .jumper, .bridge { stroke-width: 3.5; stroke-linecap: round; }
+    .jumper { stroke: #60468e; stroke-dasharray: 5 3; }
+    .bridge { stroke: #25313b; }
+    .wire-outline { stroke: #fff5db; stroke-width: 7; stroke-dasharray: none; }
+    .solder-joint { fill: #60468e; stroke: #25313b; stroke-width: 1.5; }
+    .wire-label { paint-order: stroke; stroke: #f5e2bb; stroke-width: 3; stroke-linejoin: round; }
+    .legend { font-size: 13px; }
+  </style>
+  <rect width="960" height="735" fill="#fff"/>
+  <text x="480" y="32" class="title" text-anchor="middle">ATtiny85 speaker · HP9556 half-board</text>
+  <g id="component-side" transform="translate(7)">
+    <text x="237" y="68" class="heading" text-anchor="middle">Component side</text>
+    <text x="237" y="87" class="sub" text-anchor="middle">Insert parts from this side</text>
+
+    <rect x="36" y="100" width="402" height="572" rx="4" class="board"/>
+    <rect x="64" y="369" width="347" height="245" rx="6" class="speaker-area"/>
+    <circle cx="81" cy="123" r="15" class="mount"/>
+    <circle cx="393" cy="123" r="15" class="mount"/>
+    <circle cx="81" cy="645" r="15" class="mount"/>
+    <circle cx="393" cy="645" r="15" class="mount"/>
+    <text x="237" y="129" class="edge" text-anchor="middle">101S-UCC end</text>
+
+    <text x="237" y="656" class="edge" text-anchor="middle">Snap edge</text>
+    <path d="M 36 670 H 438" class="snap"/>
+    <text x="72" y="162" class="axis" text-anchor="middle">A</text>
+    <text x="94" y="162" class="axis" text-anchor="middle">B</text>
+    <text x="116" y="162" class="axis" text-anchor="middle">C</text>
+    <text x="138" y="162" class="axis" text-anchor="middle">D</text>
+    <text x="160" y="162" class="axis" text-anchor="middle">E</text>
+    <text x="182" y="162" class="axis" text-anchor="middle">F</text>
+    <text x="204" y="162" class="axis" text-anchor="middle">G</text>
+    <text x="226" y="162" class="axis" text-anchor="middle">H</text>
+    <text x="248" y="162" class="axis" text-anchor="middle">I</text>
+    <text x="270" y="162" class="axis" text-anchor="middle">J</text>
+    <text x="292" y="162" class="axis" text-anchor="middle">K</text>
+    <text x="314" y="162" class="axis" text-anchor="middle">L</text>
+    <text x="336" y="162" class="axis" text-anchor="middle">M</text>
+    <text x="358" y="162" class="axis" text-anchor="middle">N</text>
+    <text x="380" y="162" class="axis" text-anchor="middle">O</text>
+    <text x="402" y="162" class="axis" text-anchor="middle">P</text>
+    <text x="51" y="186" class="axis" text-anchor="middle">1</text>
+    <text x="51" y="208" class="axis" text-anchor="middle">2</text>
+    <text x="51" y="230" class="axis" text-anchor="middle">3</text>
+    <text x="51" y="252" class="axis" text-anchor="middle">4</text>
+    <text x="51" y="274" class="axis" text-anchor="middle">5</text>
+    <text x="51" y="296" class="axis" text-anchor="middle">6</text>
+    <text x="51" y="318" class="axis" text-anchor="middle">7</text>
+    <text x="51" y="340" class="axis" text-anchor="middle">8</text>
+    <text x="51" y="362" class="axis" text-anchor="middle">9</text>
+    <text x="51" y="384" class="axis" text-anchor="middle">10</text>
+    <text x="51" y="406" class="axis" text-anchor="middle">11</text>
+    <text x="51" y="428" class="axis" text-anchor="middle">12</text>
+    <text x="51" y="450" class="axis" text-anchor="middle">13</text>
+    <text x="51" y="472" class="axis" text-anchor="middle">14</text>
+    <text x="51" y="494" class="axis" text-anchor="middle">15</text>
+    <text x="51" y="516" class="axis" text-anchor="middle">16</text>
+    <text x="51" y="538" class="axis" text-anchor="middle">17</text>
+    <text x="51" y="560" class="axis" text-anchor="middle">18</text>
+    <text x="51" y="582" class="axis" text-anchor="middle">19</text>
+    <text x="51" y="604" class="axis" text-anchor="middle">20</text>
+
+    <circle cx="72" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="182" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="204" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="226" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="248" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="270" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="292" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="314" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="336" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="358" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="380" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="402" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="424" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="446" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="468" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="490" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="512" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="534" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="556" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="578" r="2.8" class="plain-hole"/>
+    <circle cx="72" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="94" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="116" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="138" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="160" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="182" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="204" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="226" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="248" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="270" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="292" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="314" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="336" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="358" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="380" cy="600" r="2.8" class="plain-hole"/>
+    <circle cx="402" cy="600" r="2.8" class="plain-hole"/>
+    <g id="U1" data-pads="G2 G3 G4 G5 J5 J4 J3 J2">
+    <path d="M 196 194 h 33 a 8 8 0 0 0 16 0 h 33 v 86 h -82 Z" class="chip"/>
+    <text x="237" y="241" class="part-light" text-anchor="middle">U1</text>
+    <circle cx="204" cy="204" r="3.6" class="socket-pin"/><text x="216" y="208" class="part-light" text-anchor="middle">1</text><circle cx="204" cy="226" r="3.6" class="socket-pin"/><text x="216" y="230" class="part-light" text-anchor="middle">2</text><circle cx="204" cy="248" r="3.6" class="socket-pin"/><text x="216" y="252" class="part-light" text-anchor="middle">3</text><circle cx="204" cy="270" r="3.6" class="socket-pin"/><text x="216" y="274" class="part-light" text-anchor="middle">4</text><circle cx="270" cy="270" r="3.6" class="socket-pin"/><text x="258" y="274" class="part-light" text-anchor="middle">5</text><circle cx="270" cy="248" r="3.6" class="socket-pin"/><text x="258" y="252" class="part-light" text-anchor="middle">6</text><circle cx="270" cy="226" r="3.6" class="socket-pin"/><text x="258" y="230" class="part-light" text-anchor="middle">7</text><circle cx="270" cy="204" r="3.6" class="socket-pin"/><text x="258" y="208" class="part-light" text-anchor="middle">8</text></g>
+    <g id="R1" data-pads="A2 F2">
+    <line x1="72" y1="204" x2="182" y2="204" class="lead"/>
+    <g transform="rotate(0 127 204)">
+      <rect x="103" y="196" width="48" height="16" rx="5" class="resistor"/>
+
+    </g>
+    <text x="127" y="208" class="part-dark" text-anchor="middle">R1</text>
+    <circle cx="72" cy="204" r="3.4" class="pin"/><circle cx="182" cy="204" r="3.4" class="pin"/></g>
+    <g id="R2" data-pads="K4 O4">
+    <line x1="292" y1="248" x2="380" y2="248" class="lead"/>
+    <g transform="rotate(0 336 248)">
+      <rect x="312" y="240" width="48" height="16" rx="5" class="resistor"/>
+
+    </g>
+    <text x="336" y="252" class="part-dark" text-anchor="middle">R2</text>
+    <circle cx="292" cy="248" r="3.4" class="pin"/><circle cx="380" cy="248" r="3.4" class="pin"/></g>
+    <g id="R3" data-pads="D3 B6">
+    <line x1="138" y1="226" x2="94" y2="292" class="lead"/>
+    <g transform="rotate(123.6900675259798 116 259)">
+      <rect x="92" y="251" width="48" height="16" rx="5" class="resistor"/>
+
+    </g>
+    <text x="116" y="263" class="part-dark" text-anchor="middle">R3</text>
+    <circle cx="138" cy="226" r="3.4" class="pin"/><circle cx="94" cy="292" r="3.4" class="pin"/></g>
+    <g id="R4" data-pads="J8 E8">
+    <line x1="270" y1="336" x2="160" y2="336" class="lead"/>
+    <g transform="rotate(180 215 336)">
+      <rect x="191" y="328" width="48" height="16" rx="5" class="resistor"/>
+
+    </g>
+    <text x="215" y="340" class="part-dark" text-anchor="middle">R4</text>
+    <circle cx="270" cy="336" r="3.4" class="pin"/><circle cx="160" cy="336" r="3.4" class="pin"/></g>
+    <g id="R5" data-pads="K8 N9">
+    <line x1="292" y1="336" x2="358" y2="358" class="lead"/>
+    <g transform="rotate(18.43494882292201 325 347)">
+      <rect x="301" y="339" width="48" height="16" rx="5" class="resistor"/>
+
+    </g>
+    <text x="325" y="351" class="part-dark" text-anchor="middle">R5</text>
+    <circle cx="292" cy="336" r="3.4" class="pin"/><circle cx="358" cy="358" r="3.4" class="pin"/></g>
+    <g id="D1" data-pads="B9 E9">
+    <line x1="94" y1="358" x2="160" y2="358" class="lead"/>
+    <g transform="rotate(0 127 358)">
+      <rect x="108.5" y="350" width="37" height="16" rx="5" class="diode"/>
+      <line x1="139" y1="351" x2="139" y2="365" class="band"/>
+    </g>
+    <text x="124" y="362" class="part-light" text-anchor="middle">D1</text>
+    <circle cx="94" cy="358" r="3.4" class="pin"/><circle cx="160" cy="358" r="3.4" class="pin"/></g>
+    <g id="C1" data-pads="H6 I6">
+      <line x1="226" y1="292" x2="248" y2="292" class="lead"/>
+      <rect x="229" y="286" width="16" height="12" rx="3" class="ceramic"/>
+      <text x="261" y="307" class="label" text-anchor="start">C1</text></g>
+    <g id="C2" data-pads="D6 E6">
+      <line x1="138" y1="292" x2="160" y2="292" class="lead"/>
+      <rect x="141" y="286" width="16" height="12" rx="3" class="ceramic"/>
+      <text x="173" y="307" class="label" text-anchor="start">C2</text></g>
+    <g id="C3" data-pads="D4 E4">
+        <line x1="138" y1="248" x2="158" y2="257" class="lead"/><line x1="160" y1="248" x2="158" y2="257" class="lead"/>
+        <rect x="144" y="248" width="28" height="18" rx="8" class="chip"/>
+        <text x="163" y="261" class="part-light" text-anchor="middle">+</text>
+        <text x="177" y="261" class="label" text-anchor="start">C3</text></g>
+    <g id="Q1" data-pads="D7 C7 C8"><circle cx="138" cy="314" r="5" class="q-pin"/><text x="151" y="318" class="part-dark" text-anchor="middle">E</text><circle cx="116" cy="314" r="5" class="q-pin"/><text x="115" y="306" class="part-dark" text-anchor="middle">B</text><circle cx="116" cy="336" r="5" class="q-pin"/><text x="130" y="340" class="part-dark" text-anchor="middle">C</text><text x="207" y="326" class="label" text-anchor="start">Q1</text></g>
+    <g id="RV1" data-pads="N8 O7 N6">
+      <rect x="351" y="286" width="56" height="56" rx="5" class="trimpot"/>
+      <circle cx="368" cy="314" r="9" class="adjuster"/>
+      <path d="M 363 314 h 10 m -5 -5 v 10" class="lead"/>
+      <text x="380" y="280" class="label" text-anchor="middle">RV1</text>
+      <circle cx="358" cy="336" r="3.4" class="pin"/><circle cx="380" cy="314" r="3.4" class="pin"/><circle cx="358" cy="292" r="3.4" class="pin"/>
+      </g>
+    <g data-pads="L2"><line x1="314" y1="204" x2="314" y2="194" class="callout"/>
+      <circle cx="314" cy="204" r="4.2" class="wire-pad"/><text x="310" y="198" class="external" text-anchor="end">GND</text></g>
+    <g data-pads="M2"><line x1="336" y1="204" x2="352" y2="194" class="callout"/>
+      <circle cx="336" cy="204" r="4.2" class="wire-pad"/><text x="356" y="198" class="external" text-anchor="start">3.3 V</text></g>
+    <g data-pads="K3"><line x1="292" y1="226" x2="315" y2="216" class="callout"/>
+      <circle cx="292" cy="226" r="4.2" class="wire-pad"/><text x="319" y="220" class="external" text-anchor="start">SCL</text></g>
+    <g data-pads="K5"><line x1="292" y1="270" x2="315" y2="280" class="callout"/>
+      <circle cx="292" cy="270" r="4.2" class="wire-pad"/><text x="319" y="284" class="external" text-anchor="start">SDA</text></g>
+    <g data-pads="J9"><line x1="270" y1="358" x2="259" y2="358" class="callout"/>
+      <circle cx="270" cy="358" r="4.2" class="wire-pad"/><text x="255" y="362" class="external" text-anchor="end">Speaker +</text></g>
+    <g data-pads="B8"><line x1="94" y1="336" x2="104" y2="324" class="callout"/>
+      <circle cx="94" cy="336" r="4.2" class="wire-pad"/><text x="108" y="328" class="external" text-anchor="start">Speaker −</text></g>
+    <text x="237" y="505" class="speaker-label" text-anchor="middle">Speaker area · rows 10–20</text>
+  </g>
+  <g id="copper-side" transform="translate(479)">
+    <text x="237" y="68" class="heading" text-anchor="middle">Copper underside</text>
+    <text x="237" y="87" class="sub" text-anchor="middle">Flip left to right · row 1 stays at the top</text>
+
+    <rect x="36" y="100" width="402" height="572" rx="4" class="board"/>
+
+    <circle cx="81" cy="123" r="15" class="mount"/>
+    <circle cx="393" cy="123" r="15" class="mount"/>
+    <circle cx="81" cy="645" r="15" class="mount"/>
+    <circle cx="393" cy="645" r="15" class="mount"/>
+    <text x="237" y="129" class="edge" text-anchor="middle">101S-UCC end</text>
+    <text x="237" y="146" class="label" text-anchor="middle">I is +3.3 V · H is GND</text>
+    <text x="237" y="656" class="edge" text-anchor="middle">Snap edge</text>
+    <path d="M 36 670 H 438" class="snap"/>
+    <text x="402" y="162" class="axis" text-anchor="middle">A</text>
+    <text x="380" y="162" class="axis" text-anchor="middle">B</text>
+    <text x="358" y="162" class="axis" text-anchor="middle">C</text>
+    <text x="336" y="162" class="axis" text-anchor="middle">D</text>
+    <text x="314" y="162" class="axis" text-anchor="middle">E</text>
+    <text x="292" y="162" class="axis" text-anchor="middle">F</text>
+    <text x="270" y="162" class="axis" text-anchor="middle">G</text>
+    <text x="248" y="162" class="axis" text-anchor="middle">H</text>
+    <text x="226" y="162" class="axis" text-anchor="middle">I</text>
+    <text x="204" y="162" class="axis" text-anchor="middle">J</text>
+    <text x="182" y="162" class="axis" text-anchor="middle">K</text>
+    <text x="160" y="162" class="axis" text-anchor="middle">L</text>
+    <text x="138" y="162" class="axis" text-anchor="middle">M</text>
+    <text x="116" y="162" class="axis" text-anchor="middle">N</text>
+    <text x="94" y="162" class="axis" text-anchor="middle">O</text>
+    <text x="72" y="162" class="axis" text-anchor="middle">P</text>
+    <text x="51" y="186" class="axis" text-anchor="middle">1</text>
+    <text x="51" y="208" class="axis" text-anchor="middle">2</text>
+    <text x="51" y="230" class="axis" text-anchor="middle">3</text>
+    <text x="51" y="252" class="axis" text-anchor="middle">4</text>
+    <text x="51" y="274" class="axis" text-anchor="middle">5</text>
+    <text x="51" y="296" class="axis" text-anchor="middle">6</text>
+    <text x="51" y="318" class="axis" text-anchor="middle">7</text>
+    <text x="51" y="340" class="axis" text-anchor="middle">8</text>
+    <text x="51" y="362" class="axis" text-anchor="middle">9</text>
+    <text x="51" y="384" class="axis" text-anchor="middle">10</text>
+    <text x="51" y="406" class="axis" text-anchor="middle">11</text>
+    <text x="51" y="428" class="axis" text-anchor="middle">12</text>
+    <text x="51" y="450" class="axis" text-anchor="middle">13</text>
+    <text x="51" y="472" class="axis" text-anchor="middle">14</text>
+    <text x="51" y="494" class="axis" text-anchor="middle">15</text>
+    <text x="51" y="516" class="axis" text-anchor="middle">16</text>
+    <text x="51" y="538" class="axis" text-anchor="middle">17</text>
+    <text x="51" y="560" class="axis" text-anchor="middle">18</text>
+    <text x="51" y="582" class="axis" text-anchor="middle">19</text>
+    <text x="51" y="604" class="axis" text-anchor="middle">20</text>
+    <g data-copper="A1 P1"><line x1="402" y1="182" x2="72" y2="182" class="track supply"/></g>
+    <g data-copper="A1 A20"><line x1="402" y1="182" x2="402" y2="600" class="track supply"/></g>
+    <g data-copper="E1 E19"><line x1="314" y1="182" x2="314" y2="578" class="track supply"/></g>
+    <g data-copper="I1 I19"><line x1="226" y1="182" x2="226" y2="578" class="track supply"/></g>
+    <g data-copper="M1 M19"><line x1="138" y1="182" x2="138" y2="578" class="track supply"/></g>
+    <g data-copper="P1 P20"><line x1="72" y1="182" x2="72" y2="600" class="track supply"/></g>
+    <g data-copper="B20 O20"><line x1="380" y1="600" x2="94" y2="600" class="track ground"/></g>
+    <g data-copper="D2 D20"><line x1="336" y1="204" x2="336" y2="600" class="track ground"/></g>
+    <g data-copper="H2 H20"><line x1="248" y1="204" x2="248" y2="600" class="track ground"/></g>
+    <g data-copper="L2 L20"><line x1="160" y1="204" x2="160" y2="600" class="track ground"/></g>
+    <g data-copper="B2 C2"><line x1="380" y1="204" x2="358" y2="204" class="track pair"/></g>
+    <g data-copper="F2 G2"><line x1="292" y1="204" x2="270" y2="204" class="track pair"/></g>
+    <g data-copper="J2 K2"><line x1="204" y1="204" x2="182" y2="204" class="track pair"/></g>
+    <g data-copper="N2 O2"><line x1="116" y1="204" x2="94" y2="204" class="track pair"/></g>
+    <g data-copper="B3 C3"><line x1="380" y1="226" x2="358" y2="226" class="track pair"/></g>
+    <g data-copper="F3 G3"><line x1="292" y1="226" x2="270" y2="226" class="track pair"/></g>
+    <g data-copper="J3 K3"><line x1="204" y1="226" x2="182" y2="226" class="track pair"/></g>
+    <g data-copper="N3 O3"><line x1="116" y1="226" x2="94" y2="226" class="track pair"/></g>
+    <g data-copper="B4 C4"><line x1="380" y1="248" x2="358" y2="248" class="track pair"/></g>
+    <g data-copper="F4 G4"><line x1="292" y1="248" x2="270" y2="248" class="track pair"/></g>
+    <g data-copper="J4 K4"><line x1="204" y1="248" x2="182" y2="248" class="track pair"/></g>
+    <g data-copper="N4 O4"><line x1="116" y1="248" x2="94" y2="248" class="track pair"/></g>
+    <g data-copper="B5 C5"><line x1="380" y1="270" x2="358" y2="270" class="track pair"/></g>
+    <g data-copper="F5 G5"><line x1="292" y1="270" x2="270" y2="270" class="track pair"/></g>
+    <g data-copper="J5 K5"><line x1="204" y1="270" x2="182" y2="270" class="track pair"/></g>
+    <g data-copper="N5 O5"><line x1="116" y1="270" x2="94" y2="270" class="track pair"/></g>
+    <g data-copper="B6 C6"><line x1="380" y1="292" x2="358" y2="292" class="track pair"/></g>
+    <g data-copper="F6 G6"><line x1="292" y1="292" x2="270" y2="292" class="track pair"/></g>
+    <g data-copper="J6 K6"><line x1="204" y1="292" x2="182" y2="292" class="track pair"/></g>
+    <g data-copper="N6 O6"><line x1="116" y1="292" x2="94" y2="292" class="track pair"/></g>
+    <g data-copper="B7 C7"><line x1="380" y1="314" x2="358" y2="314" class="track pair"/></g>
+    <g data-copper="F7 G7"><line x1="292" y1="314" x2="270" y2="314" class="track pair"/></g>
+    <g data-copper="J7 K7"><line x1="204" y1="314" x2="182" y2="314" class="track pair"/></g>
+    <g data-copper="N7 O7"><line x1="116" y1="314" x2="94" y2="314" class="track pair"/></g>
+    <g data-copper="B8 C8"><line x1="380" y1="336" x2="358" y2="336" class="track pair"/></g>
+    <g data-copper="F8 G8"><line x1="292" y1="336" x2="270" y2="336" class="track pair"/></g>
+    <g data-copper="J8 K8"><line x1="204" y1="336" x2="182" y2="336" class="track pair"/></g>
+    <g data-copper="N8 O8"><line x1="116" y1="336" x2="94" y2="336" class="track pair"/></g>
+    <g data-copper="B9 C9"><line x1="380" y1="358" x2="358" y2="358" class="track pair"/></g>
+    <g data-copper="F9 G9"><line x1="292" y1="358" x2="270" y2="358" class="track pair"/></g>
+    <g data-copper="J9 K9"><line x1="204" y1="358" x2="182" y2="358" class="track pair"/></g>
+    <g data-copper="N9 O9"><line x1="116" y1="358" x2="94" y2="358" class="track pair"/></g>
+    <g data-copper="B10 C10"><line x1="380" y1="380" x2="358" y2="380" class="track pair"/></g>
+    <g data-copper="F10 G10"><line x1="292" y1="380" x2="270" y2="380" class="track pair"/></g>
+    <g data-copper="J10 K10"><line x1="204" y1="380" x2="182" y2="380" class="track pair"/></g>
+    <g data-copper="N10 O10"><line x1="116" y1="380" x2="94" y2="380" class="track pair"/></g>
+    <g data-copper="B11 C11"><line x1="380" y1="402" x2="358" y2="402" class="track pair"/></g>
+    <g data-copper="F11 G11"><line x1="292" y1="402" x2="270" y2="402" class="track pair"/></g>
+    <g data-copper="J11 K11"><line x1="204" y1="402" x2="182" y2="402" class="track pair"/></g>
+    <g data-copper="N11 O11"><line x1="116" y1="402" x2="94" y2="402" class="track pair"/></g>
+    <g data-copper="B12 C12"><line x1="380" y1="424" x2="358" y2="424" class="track pair"/></g>
+    <g data-copper="F12 G12"><line x1="292" y1="424" x2="270" y2="424" class="track pair"/></g>
+    <g data-copper="J12 K12"><line x1="204" y1="424" x2="182" y2="424" class="track pair"/></g>
+    <g data-copper="N12 O12"><line x1="116" y1="424" x2="94" y2="424" class="track pair"/></g>
+    <g data-copper="B13 C13"><line x1="380" y1="446" x2="358" y2="446" class="track pair"/></g>
+    <g data-copper="F13 G13"><line x1="292" y1="446" x2="270" y2="446" class="track pair"/></g>
+    <g data-copper="J13 K13"><line x1="204" y1="446" x2="182" y2="446" class="track pair"/></g>
+    <g data-copper="N13 O13"><line x1="116" y1="446" x2="94" y2="446" class="track pair"/></g>
+    <g data-copper="B14 C14"><line x1="380" y1="468" x2="358" y2="468" class="track pair"/></g>
+    <g data-copper="F14 G14"><line x1="292" y1="468" x2="270" y2="468" class="track pair"/></g>
+    <g data-copper="J14 K14"><line x1="204" y1="468" x2="182" y2="468" class="track pair"/></g>
+    <g data-copper="N14 O14"><line x1="116" y1="468" x2="94" y2="468" class="track pair"/></g>
+    <g data-copper="B15 C15"><line x1="380" y1="490" x2="358" y2="490" class="track pair"/></g>
+    <g data-copper="F15 G15"><line x1="292" y1="490" x2="270" y2="490" class="track pair"/></g>
+    <g data-copper="J15 K15"><line x1="204" y1="490" x2="182" y2="490" class="track pair"/></g>
+    <g data-copper="N15 O15"><line x1="116" y1="490" x2="94" y2="490" class="track pair"/></g>
+    <g data-copper="B16 C16"><line x1="380" y1="512" x2="358" y2="512" class="track pair"/></g>
+    <g data-copper="F16 G16"><line x1="292" y1="512" x2="270" y2="512" class="track pair"/></g>
+    <g data-copper="J16 K16"><line x1="204" y1="512" x2="182" y2="512" class="track pair"/></g>
+    <g data-copper="N16 O16"><line x1="116" y1="512" x2="94" y2="512" class="track pair"/></g>
+    <g data-copper="B17 C17"><line x1="380" y1="534" x2="358" y2="534" class="track pair"/></g>
+    <g data-copper="F17 G17"><line x1="292" y1="534" x2="270" y2="534" class="track pair"/></g>
+    <g data-copper="J17 K17"><line x1="204" y1="534" x2="182" y2="534" class="track pair"/></g>
+    <g data-copper="N17 O17"><line x1="116" y1="534" x2="94" y2="534" class="track pair"/></g>
+    <g data-copper="B18 C18"><line x1="380" y1="556" x2="358" y2="556" class="track pair"/></g>
+    <g data-copper="F18 G18"><line x1="292" y1="556" x2="270" y2="556" class="track pair"/></g>
+    <g data-copper="J18 K18"><line x1="204" y1="556" x2="182" y2="556" class="track pair"/></g>
+    <g data-copper="N18 O18"><line x1="116" y1="556" x2="94" y2="556" class="track pair"/></g>
+    <g data-copper="B19 C19"><line x1="380" y1="578" x2="358" y2="578" class="track pair"/></g>
+    <g data-copper="F19 G19"><line x1="292" y1="578" x2="270" y2="578" class="track pair"/></g>
+    <g data-copper="J19 K19"><line x1="204" y1="578" x2="182" y2="578" class="track pair"/></g>
+    <g data-copper="N19 O19"><line x1="116" y1="578" x2="94" y2="578" class="track pair"/></g>
+    <g data-hole="A1"><circle cx="402" cy="182" r="6.4" class="supply"/><circle cx="402" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="B1"><circle cx="380" cy="182" r="6.4" class="supply"/><circle cx="380" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="C1"><circle cx="358" cy="182" r="6.4" class="supply"/><circle cx="358" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="D1"><circle cx="336" cy="182" r="6.4" class="supply"/><circle cx="336" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="E1"><circle cx="314" cy="182" r="6.4" class="supply"/><circle cx="314" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="F1"><circle cx="292" cy="182" r="6.4" class="supply"/><circle cx="292" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="G1"><circle cx="270" cy="182" r="6.4" class="supply"/><circle cx="270" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="H1"><circle cx="248" cy="182" r="6.4" class="supply"/><circle cx="248" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="I1"><circle cx="226" cy="182" r="6.4" class="supply"/><circle cx="226" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="J1"><circle cx="204" cy="182" r="6.4" class="supply"/><circle cx="204" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="K1"><circle cx="182" cy="182" r="6.4" class="supply"/><circle cx="182" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="L1"><circle cx="160" cy="182" r="6.4" class="supply"/><circle cx="160" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="M1"><circle cx="138" cy="182" r="6.4" class="supply"/><circle cx="138" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="N1"><circle cx="116" cy="182" r="6.4" class="supply"/><circle cx="116" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="O1"><circle cx="94" cy="182" r="6.4" class="supply"/><circle cx="94" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="P1"><circle cx="72" cy="182" r="6.4" class="supply"/><circle cx="72" cy="182" r="2.8" class="drill"/></g>
+    <g data-hole="A2"><circle cx="402" cy="204" r="6.4" class="supply"/><circle cx="402" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="B2"><circle cx="380" cy="204" r="6.4" class="pair"/><circle cx="380" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="C2"><circle cx="358" cy="204" r="6.4" class="pair"/><circle cx="358" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="D2"><circle cx="336" cy="204" r="6.4" class="ground"/><circle cx="336" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="E2"><circle cx="314" cy="204" r="6.4" class="supply"/><circle cx="314" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="F2"><circle cx="292" cy="204" r="6.4" class="pair"/><circle cx="292" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="G2"><circle cx="270" cy="204" r="6.4" class="pair"/><circle cx="270" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="H2"><circle cx="248" cy="204" r="6.4" class="ground"/><circle cx="248" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="I2"><circle cx="226" cy="204" r="6.4" class="supply"/><circle cx="226" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="J2"><circle cx="204" cy="204" r="6.4" class="pair"/><circle cx="204" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="K2"><circle cx="182" cy="204" r="6.4" class="pair"/><circle cx="182" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="L2"><circle cx="160" cy="204" r="6.4" class="ground"/><circle cx="160" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="M2"><circle cx="138" cy="204" r="6.4" class="supply"/><circle cx="138" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="N2"><circle cx="116" cy="204" r="6.4" class="pair"/><circle cx="116" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="O2"><circle cx="94" cy="204" r="6.4" class="pair"/><circle cx="94" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="P2"><circle cx="72" cy="204" r="6.4" class="supply"/><circle cx="72" cy="204" r="2.8" class="drill"/></g>
+    <g data-hole="A3"><circle cx="402" cy="226" r="6.4" class="supply"/><circle cx="402" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="B3"><circle cx="380" cy="226" r="6.4" class="pair"/><circle cx="380" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="C3"><circle cx="358" cy="226" r="6.4" class="pair"/><circle cx="358" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="D3"><circle cx="336" cy="226" r="6.4" class="ground"/><circle cx="336" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="E3"><circle cx="314" cy="226" r="6.4" class="supply"/><circle cx="314" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="F3"><circle cx="292" cy="226" r="6.4" class="pair"/><circle cx="292" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="G3"><circle cx="270" cy="226" r="6.4" class="pair"/><circle cx="270" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="H3"><circle cx="248" cy="226" r="6.4" class="ground"/><circle cx="248" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="I3"><circle cx="226" cy="226" r="6.4" class="supply"/><circle cx="226" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="J3"><circle cx="204" cy="226" r="6.4" class="pair"/><circle cx="204" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="K3"><circle cx="182" cy="226" r="6.4" class="pair"/><circle cx="182" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="L3"><circle cx="160" cy="226" r="6.4" class="ground"/><circle cx="160" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="M3"><circle cx="138" cy="226" r="6.4" class="supply"/><circle cx="138" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="N3"><circle cx="116" cy="226" r="6.4" class="pair"/><circle cx="116" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="O3"><circle cx="94" cy="226" r="6.4" class="pair"/><circle cx="94" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="P3"><circle cx="72" cy="226" r="6.4" class="supply"/><circle cx="72" cy="226" r="2.8" class="drill"/></g>
+    <g data-hole="A4"><circle cx="402" cy="248" r="6.4" class="supply"/><circle cx="402" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="B4"><circle cx="380" cy="248" r="6.4" class="pair"/><circle cx="380" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="C4"><circle cx="358" cy="248" r="6.4" class="pair"/><circle cx="358" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="D4"><circle cx="336" cy="248" r="6.4" class="ground"/><circle cx="336" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="E4"><circle cx="314" cy="248" r="6.4" class="supply"/><circle cx="314" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="F4"><circle cx="292" cy="248" r="6.4" class="pair"/><circle cx="292" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="G4"><circle cx="270" cy="248" r="6.4" class="pair"/><circle cx="270" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="H4"><circle cx="248" cy="248" r="6.4" class="ground"/><circle cx="248" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="I4"><circle cx="226" cy="248" r="6.4" class="supply"/><circle cx="226" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="J4"><circle cx="204" cy="248" r="6.4" class="pair"/><circle cx="204" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="K4"><circle cx="182" cy="248" r="6.4" class="pair"/><circle cx="182" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="L4"><circle cx="160" cy="248" r="6.4" class="ground"/><circle cx="160" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="M4"><circle cx="138" cy="248" r="6.4" class="supply"/><circle cx="138" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="N4"><circle cx="116" cy="248" r="6.4" class="pair"/><circle cx="116" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="O4"><circle cx="94" cy="248" r="6.4" class="pair"/><circle cx="94" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="P4"><circle cx="72" cy="248" r="6.4" class="supply"/><circle cx="72" cy="248" r="2.8" class="drill"/></g>
+    <g data-hole="A5"><circle cx="402" cy="270" r="6.4" class="supply"/><circle cx="402" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="B5"><circle cx="380" cy="270" r="6.4" class="pair"/><circle cx="380" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="C5"><circle cx="358" cy="270" r="6.4" class="pair"/><circle cx="358" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="D5"><circle cx="336" cy="270" r="6.4" class="ground"/><circle cx="336" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="E5"><circle cx="314" cy="270" r="6.4" class="supply"/><circle cx="314" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="F5"><circle cx="292" cy="270" r="6.4" class="pair"/><circle cx="292" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="G5"><circle cx="270" cy="270" r="6.4" class="pair"/><circle cx="270" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="H5"><circle cx="248" cy="270" r="6.4" class="ground"/><circle cx="248" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="I5"><circle cx="226" cy="270" r="6.4" class="supply"/><circle cx="226" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="J5"><circle cx="204" cy="270" r="6.4" class="pair"/><circle cx="204" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="K5"><circle cx="182" cy="270" r="6.4" class="pair"/><circle cx="182" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="L5"><circle cx="160" cy="270" r="6.4" class="ground"/><circle cx="160" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="M5"><circle cx="138" cy="270" r="6.4" class="supply"/><circle cx="138" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="N5"><circle cx="116" cy="270" r="6.4" class="pair"/><circle cx="116" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="O5"><circle cx="94" cy="270" r="6.4" class="pair"/><circle cx="94" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="P5"><circle cx="72" cy="270" r="6.4" class="supply"/><circle cx="72" cy="270" r="2.8" class="drill"/></g>
+    <g data-hole="A6"><circle cx="402" cy="292" r="6.4" class="supply"/><circle cx="402" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="B6"><circle cx="380" cy="292" r="6.4" class="pair"/><circle cx="380" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="C6"><circle cx="358" cy="292" r="6.4" class="pair"/><circle cx="358" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="D6"><circle cx="336" cy="292" r="6.4" class="ground"/><circle cx="336" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="E6"><circle cx="314" cy="292" r="6.4" class="supply"/><circle cx="314" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="F6"><circle cx="292" cy="292" r="6.4" class="pair"/><circle cx="292" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="G6"><circle cx="270" cy="292" r="6.4" class="pair"/><circle cx="270" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="H6"><circle cx="248" cy="292" r="6.4" class="ground"/><circle cx="248" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="I6"><circle cx="226" cy="292" r="6.4" class="supply"/><circle cx="226" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="J6"><circle cx="204" cy="292" r="6.4" class="pair"/><circle cx="204" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="K6"><circle cx="182" cy="292" r="6.4" class="pair"/><circle cx="182" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="L6"><circle cx="160" cy="292" r="6.4" class="ground"/><circle cx="160" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="M6"><circle cx="138" cy="292" r="6.4" class="supply"/><circle cx="138" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="N6"><circle cx="116" cy="292" r="6.4" class="pair"/><circle cx="116" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="O6"><circle cx="94" cy="292" r="6.4" class="pair"/><circle cx="94" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="P6"><circle cx="72" cy="292" r="6.4" class="supply"/><circle cx="72" cy="292" r="2.8" class="drill"/></g>
+    <g data-hole="A7"><circle cx="402" cy="314" r="6.4" class="supply"/><circle cx="402" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="B7"><circle cx="380" cy="314" r="6.4" class="pair"/><circle cx="380" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="C7"><circle cx="358" cy="314" r="6.4" class="pair"/><circle cx="358" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="D7"><circle cx="336" cy="314" r="6.4" class="ground"/><circle cx="336" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="E7"><circle cx="314" cy="314" r="6.4" class="supply"/><circle cx="314" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="F7"><circle cx="292" cy="314" r="6.4" class="pair"/><circle cx="292" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="G7"><circle cx="270" cy="314" r="6.4" class="pair"/><circle cx="270" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="H7"><circle cx="248" cy="314" r="6.4" class="ground"/><circle cx="248" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="I7"><circle cx="226" cy="314" r="6.4" class="supply"/><circle cx="226" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="J7"><circle cx="204" cy="314" r="6.4" class="pair"/><circle cx="204" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="K7"><circle cx="182" cy="314" r="6.4" class="pair"/><circle cx="182" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="L7"><circle cx="160" cy="314" r="6.4" class="ground"/><circle cx="160" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="M7"><circle cx="138" cy="314" r="6.4" class="supply"/><circle cx="138" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="N7"><circle cx="116" cy="314" r="6.4" class="pair"/><circle cx="116" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="O7"><circle cx="94" cy="314" r="6.4" class="pair"/><circle cx="94" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="P7"><circle cx="72" cy="314" r="6.4" class="supply"/><circle cx="72" cy="314" r="2.8" class="drill"/></g>
+    <g data-hole="A8"><circle cx="402" cy="336" r="6.4" class="supply"/><circle cx="402" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="B8"><circle cx="380" cy="336" r="6.4" class="pair"/><circle cx="380" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="C8"><circle cx="358" cy="336" r="6.4" class="pair"/><circle cx="358" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="D8"><circle cx="336" cy="336" r="6.4" class="ground"/><circle cx="336" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="E8"><circle cx="314" cy="336" r="6.4" class="supply"/><circle cx="314" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="F8"><circle cx="292" cy="336" r="6.4" class="pair"/><circle cx="292" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="G8"><circle cx="270" cy="336" r="6.4" class="pair"/><circle cx="270" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="H8"><circle cx="248" cy="336" r="6.4" class="ground"/><circle cx="248" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="I8"><circle cx="226" cy="336" r="6.4" class="supply"/><circle cx="226" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="J8"><circle cx="204" cy="336" r="6.4" class="pair"/><circle cx="204" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="K8"><circle cx="182" cy="336" r="6.4" class="pair"/><circle cx="182" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="L8"><circle cx="160" cy="336" r="6.4" class="ground"/><circle cx="160" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="M8"><circle cx="138" cy="336" r="6.4" class="supply"/><circle cx="138" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="N8"><circle cx="116" cy="336" r="6.4" class="pair"/><circle cx="116" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="O8"><circle cx="94" cy="336" r="6.4" class="pair"/><circle cx="94" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="P8"><circle cx="72" cy="336" r="6.4" class="supply"/><circle cx="72" cy="336" r="2.8" class="drill"/></g>
+    <g data-hole="A9"><circle cx="402" cy="358" r="6.4" class="supply"/><circle cx="402" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="B9"><circle cx="380" cy="358" r="6.4" class="pair"/><circle cx="380" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="C9"><circle cx="358" cy="358" r="6.4" class="pair"/><circle cx="358" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="D9"><circle cx="336" cy="358" r="6.4" class="ground"/><circle cx="336" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="E9"><circle cx="314" cy="358" r="6.4" class="supply"/><circle cx="314" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="F9"><circle cx="292" cy="358" r="6.4" class="pair"/><circle cx="292" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="G9"><circle cx="270" cy="358" r="6.4" class="pair"/><circle cx="270" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="H9"><circle cx="248" cy="358" r="6.4" class="ground"/><circle cx="248" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="I9"><circle cx="226" cy="358" r="6.4" class="supply"/><circle cx="226" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="J9"><circle cx="204" cy="358" r="6.4" class="pair"/><circle cx="204" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="K9"><circle cx="182" cy="358" r="6.4" class="pair"/><circle cx="182" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="L9"><circle cx="160" cy="358" r="6.4" class="ground"/><circle cx="160" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="M9"><circle cx="138" cy="358" r="6.4" class="supply"/><circle cx="138" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="N9"><circle cx="116" cy="358" r="6.4" class="pair"/><circle cx="116" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="O9"><circle cx="94" cy="358" r="6.4" class="pair"/><circle cx="94" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="P9"><circle cx="72" cy="358" r="6.4" class="supply"/><circle cx="72" cy="358" r="2.8" class="drill"/></g>
+    <g data-hole="A10"><circle cx="402" cy="380" r="6.4" class="supply"/><circle cx="402" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="B10"><circle cx="380" cy="380" r="6.4" class="pair"/><circle cx="380" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="C10"><circle cx="358" cy="380" r="6.4" class="pair"/><circle cx="358" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="D10"><circle cx="336" cy="380" r="6.4" class="ground"/><circle cx="336" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="E10"><circle cx="314" cy="380" r="6.4" class="supply"/><circle cx="314" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="F10"><circle cx="292" cy="380" r="6.4" class="pair"/><circle cx="292" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="G10"><circle cx="270" cy="380" r="6.4" class="pair"/><circle cx="270" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="H10"><circle cx="248" cy="380" r="6.4" class="ground"/><circle cx="248" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="I10"><circle cx="226" cy="380" r="6.4" class="supply"/><circle cx="226" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="J10"><circle cx="204" cy="380" r="6.4" class="pair"/><circle cx="204" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="K10"><circle cx="182" cy="380" r="6.4" class="pair"/><circle cx="182" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="L10"><circle cx="160" cy="380" r="6.4" class="ground"/><circle cx="160" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="M10"><circle cx="138" cy="380" r="6.4" class="supply"/><circle cx="138" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="N10"><circle cx="116" cy="380" r="6.4" class="pair"/><circle cx="116" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="O10"><circle cx="94" cy="380" r="6.4" class="pair"/><circle cx="94" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="P10"><circle cx="72" cy="380" r="6.4" class="supply"/><circle cx="72" cy="380" r="2.8" class="drill"/></g>
+    <g data-hole="A11"><circle cx="402" cy="402" r="6.4" class="supply"/><circle cx="402" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="B11"><circle cx="380" cy="402" r="6.4" class="pair"/><circle cx="380" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="C11"><circle cx="358" cy="402" r="6.4" class="pair"/><circle cx="358" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="D11"><circle cx="336" cy="402" r="6.4" class="ground"/><circle cx="336" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="E11"><circle cx="314" cy="402" r="6.4" class="supply"/><circle cx="314" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="F11"><circle cx="292" cy="402" r="6.4" class="pair"/><circle cx="292" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="G11"><circle cx="270" cy="402" r="6.4" class="pair"/><circle cx="270" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="H11"><circle cx="248" cy="402" r="6.4" class="ground"/><circle cx="248" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="I11"><circle cx="226" cy="402" r="6.4" class="supply"/><circle cx="226" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="J11"><circle cx="204" cy="402" r="6.4" class="pair"/><circle cx="204" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="K11"><circle cx="182" cy="402" r="6.4" class="pair"/><circle cx="182" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="L11"><circle cx="160" cy="402" r="6.4" class="ground"/><circle cx="160" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="M11"><circle cx="138" cy="402" r="6.4" class="supply"/><circle cx="138" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="N11"><circle cx="116" cy="402" r="6.4" class="pair"/><circle cx="116" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="O11"><circle cx="94" cy="402" r="6.4" class="pair"/><circle cx="94" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="P11"><circle cx="72" cy="402" r="6.4" class="supply"/><circle cx="72" cy="402" r="2.8" class="drill"/></g>
+    <g data-hole="A12"><circle cx="402" cy="424" r="6.4" class="supply"/><circle cx="402" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="B12"><circle cx="380" cy="424" r="6.4" class="pair"/><circle cx="380" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="C12"><circle cx="358" cy="424" r="6.4" class="pair"/><circle cx="358" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="D12"><circle cx="336" cy="424" r="6.4" class="ground"/><circle cx="336" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="E12"><circle cx="314" cy="424" r="6.4" class="supply"/><circle cx="314" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="F12"><circle cx="292" cy="424" r="6.4" class="pair"/><circle cx="292" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="G12"><circle cx="270" cy="424" r="6.4" class="pair"/><circle cx="270" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="H12"><circle cx="248" cy="424" r="6.4" class="ground"/><circle cx="248" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="I12"><circle cx="226" cy="424" r="6.4" class="supply"/><circle cx="226" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="J12"><circle cx="204" cy="424" r="6.4" class="pair"/><circle cx="204" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="K12"><circle cx="182" cy="424" r="6.4" class="pair"/><circle cx="182" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="L12"><circle cx="160" cy="424" r="6.4" class="ground"/><circle cx="160" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="M12"><circle cx="138" cy="424" r="6.4" class="supply"/><circle cx="138" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="N12"><circle cx="116" cy="424" r="6.4" class="pair"/><circle cx="116" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="O12"><circle cx="94" cy="424" r="6.4" class="pair"/><circle cx="94" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="P12"><circle cx="72" cy="424" r="6.4" class="supply"/><circle cx="72" cy="424" r="2.8" class="drill"/></g>
+    <g data-hole="A13"><circle cx="402" cy="446" r="6.4" class="supply"/><circle cx="402" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="B13"><circle cx="380" cy="446" r="6.4" class="pair"/><circle cx="380" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="C13"><circle cx="358" cy="446" r="6.4" class="pair"/><circle cx="358" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="D13"><circle cx="336" cy="446" r="6.4" class="ground"/><circle cx="336" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="E13"><circle cx="314" cy="446" r="6.4" class="supply"/><circle cx="314" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="F13"><circle cx="292" cy="446" r="6.4" class="pair"/><circle cx="292" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="G13"><circle cx="270" cy="446" r="6.4" class="pair"/><circle cx="270" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="H13"><circle cx="248" cy="446" r="6.4" class="ground"/><circle cx="248" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="I13"><circle cx="226" cy="446" r="6.4" class="supply"/><circle cx="226" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="J13"><circle cx="204" cy="446" r="6.4" class="pair"/><circle cx="204" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="K13"><circle cx="182" cy="446" r="6.4" class="pair"/><circle cx="182" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="L13"><circle cx="160" cy="446" r="6.4" class="ground"/><circle cx="160" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="M13"><circle cx="138" cy="446" r="6.4" class="supply"/><circle cx="138" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="N13"><circle cx="116" cy="446" r="6.4" class="pair"/><circle cx="116" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="O13"><circle cx="94" cy="446" r="6.4" class="pair"/><circle cx="94" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="P13"><circle cx="72" cy="446" r="6.4" class="supply"/><circle cx="72" cy="446" r="2.8" class="drill"/></g>
+    <g data-hole="A14"><circle cx="402" cy="468" r="6.4" class="supply"/><circle cx="402" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="B14"><circle cx="380" cy="468" r="6.4" class="pair"/><circle cx="380" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="C14"><circle cx="358" cy="468" r="6.4" class="pair"/><circle cx="358" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="D14"><circle cx="336" cy="468" r="6.4" class="ground"/><circle cx="336" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="E14"><circle cx="314" cy="468" r="6.4" class="supply"/><circle cx="314" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="F14"><circle cx="292" cy="468" r="6.4" class="pair"/><circle cx="292" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="G14"><circle cx="270" cy="468" r="6.4" class="pair"/><circle cx="270" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="H14"><circle cx="248" cy="468" r="6.4" class="ground"/><circle cx="248" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="I14"><circle cx="226" cy="468" r="6.4" class="supply"/><circle cx="226" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="J14"><circle cx="204" cy="468" r="6.4" class="pair"/><circle cx="204" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="K14"><circle cx="182" cy="468" r="6.4" class="pair"/><circle cx="182" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="L14"><circle cx="160" cy="468" r="6.4" class="ground"/><circle cx="160" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="M14"><circle cx="138" cy="468" r="6.4" class="supply"/><circle cx="138" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="N14"><circle cx="116" cy="468" r="6.4" class="pair"/><circle cx="116" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="O14"><circle cx="94" cy="468" r="6.4" class="pair"/><circle cx="94" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="P14"><circle cx="72" cy="468" r="6.4" class="supply"/><circle cx="72" cy="468" r="2.8" class="drill"/></g>
+    <g data-hole="A15"><circle cx="402" cy="490" r="6.4" class="supply"/><circle cx="402" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="B15"><circle cx="380" cy="490" r="6.4" class="pair"/><circle cx="380" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="C15"><circle cx="358" cy="490" r="6.4" class="pair"/><circle cx="358" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="D15"><circle cx="336" cy="490" r="6.4" class="ground"/><circle cx="336" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="E15"><circle cx="314" cy="490" r="6.4" class="supply"/><circle cx="314" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="F15"><circle cx="292" cy="490" r="6.4" class="pair"/><circle cx="292" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="G15"><circle cx="270" cy="490" r="6.4" class="pair"/><circle cx="270" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="H15"><circle cx="248" cy="490" r="6.4" class="ground"/><circle cx="248" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="I15"><circle cx="226" cy="490" r="6.4" class="supply"/><circle cx="226" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="J15"><circle cx="204" cy="490" r="6.4" class="pair"/><circle cx="204" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="K15"><circle cx="182" cy="490" r="6.4" class="pair"/><circle cx="182" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="L15"><circle cx="160" cy="490" r="6.4" class="ground"/><circle cx="160" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="M15"><circle cx="138" cy="490" r="6.4" class="supply"/><circle cx="138" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="N15"><circle cx="116" cy="490" r="6.4" class="pair"/><circle cx="116" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="O15"><circle cx="94" cy="490" r="6.4" class="pair"/><circle cx="94" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="P15"><circle cx="72" cy="490" r="6.4" class="supply"/><circle cx="72" cy="490" r="2.8" class="drill"/></g>
+    <g data-hole="A16"><circle cx="402" cy="512" r="6.4" class="supply"/><circle cx="402" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="B16"><circle cx="380" cy="512" r="6.4" class="pair"/><circle cx="380" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="C16"><circle cx="358" cy="512" r="6.4" class="pair"/><circle cx="358" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="D16"><circle cx="336" cy="512" r="6.4" class="ground"/><circle cx="336" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="E16"><circle cx="314" cy="512" r="6.4" class="supply"/><circle cx="314" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="F16"><circle cx="292" cy="512" r="6.4" class="pair"/><circle cx="292" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="G16"><circle cx="270" cy="512" r="6.4" class="pair"/><circle cx="270" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="H16"><circle cx="248" cy="512" r="6.4" class="ground"/><circle cx="248" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="I16"><circle cx="226" cy="512" r="6.4" class="supply"/><circle cx="226" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="J16"><circle cx="204" cy="512" r="6.4" class="pair"/><circle cx="204" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="K16"><circle cx="182" cy="512" r="6.4" class="pair"/><circle cx="182" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="L16"><circle cx="160" cy="512" r="6.4" class="ground"/><circle cx="160" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="M16"><circle cx="138" cy="512" r="6.4" class="supply"/><circle cx="138" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="N16"><circle cx="116" cy="512" r="6.4" class="pair"/><circle cx="116" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="O16"><circle cx="94" cy="512" r="6.4" class="pair"/><circle cx="94" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="P16"><circle cx="72" cy="512" r="6.4" class="supply"/><circle cx="72" cy="512" r="2.8" class="drill"/></g>
+    <g data-hole="A17"><circle cx="402" cy="534" r="6.4" class="supply"/><circle cx="402" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="B17"><circle cx="380" cy="534" r="6.4" class="pair"/><circle cx="380" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="C17"><circle cx="358" cy="534" r="6.4" class="pair"/><circle cx="358" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="D17"><circle cx="336" cy="534" r="6.4" class="ground"/><circle cx="336" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="E17"><circle cx="314" cy="534" r="6.4" class="supply"/><circle cx="314" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="F17"><circle cx="292" cy="534" r="6.4" class="pair"/><circle cx="292" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="G17"><circle cx="270" cy="534" r="6.4" class="pair"/><circle cx="270" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="H17"><circle cx="248" cy="534" r="6.4" class="ground"/><circle cx="248" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="I17"><circle cx="226" cy="534" r="6.4" class="supply"/><circle cx="226" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="J17"><circle cx="204" cy="534" r="6.4" class="pair"/><circle cx="204" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="K17"><circle cx="182" cy="534" r="6.4" class="pair"/><circle cx="182" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="L17"><circle cx="160" cy="534" r="6.4" class="ground"/><circle cx="160" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="M17"><circle cx="138" cy="534" r="6.4" class="supply"/><circle cx="138" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="N17"><circle cx="116" cy="534" r="6.4" class="pair"/><circle cx="116" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="O17"><circle cx="94" cy="534" r="6.4" class="pair"/><circle cx="94" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="P17"><circle cx="72" cy="534" r="6.4" class="supply"/><circle cx="72" cy="534" r="2.8" class="drill"/></g>
+    <g data-hole="A18"><circle cx="402" cy="556" r="6.4" class="supply"/><circle cx="402" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="B18"><circle cx="380" cy="556" r="6.4" class="pair"/><circle cx="380" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="C18"><circle cx="358" cy="556" r="6.4" class="pair"/><circle cx="358" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="D18"><circle cx="336" cy="556" r="6.4" class="ground"/><circle cx="336" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="E18"><circle cx="314" cy="556" r="6.4" class="supply"/><circle cx="314" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="F18"><circle cx="292" cy="556" r="6.4" class="pair"/><circle cx="292" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="G18"><circle cx="270" cy="556" r="6.4" class="pair"/><circle cx="270" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="H18"><circle cx="248" cy="556" r="6.4" class="ground"/><circle cx="248" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="I18"><circle cx="226" cy="556" r="6.4" class="supply"/><circle cx="226" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="J18"><circle cx="204" cy="556" r="6.4" class="pair"/><circle cx="204" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="K18"><circle cx="182" cy="556" r="6.4" class="pair"/><circle cx="182" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="L18"><circle cx="160" cy="556" r="6.4" class="ground"/><circle cx="160" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="M18"><circle cx="138" cy="556" r="6.4" class="supply"/><circle cx="138" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="N18"><circle cx="116" cy="556" r="6.4" class="pair"/><circle cx="116" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="O18"><circle cx="94" cy="556" r="6.4" class="pair"/><circle cx="94" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="P18"><circle cx="72" cy="556" r="6.4" class="supply"/><circle cx="72" cy="556" r="2.8" class="drill"/></g>
+    <g data-hole="A19"><circle cx="402" cy="578" r="6.4" class="supply"/><circle cx="402" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="B19"><circle cx="380" cy="578" r="6.4" class="pair"/><circle cx="380" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="C19"><circle cx="358" cy="578" r="6.4" class="pair"/><circle cx="358" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="D19"><circle cx="336" cy="578" r="6.4" class="ground"/><circle cx="336" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="E19"><circle cx="314" cy="578" r="6.4" class="supply"/><circle cx="314" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="F19"><circle cx="292" cy="578" r="6.4" class="pair"/><circle cx="292" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="G19"><circle cx="270" cy="578" r="6.4" class="pair"/><circle cx="270" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="H19"><circle cx="248" cy="578" r="6.4" class="ground"/><circle cx="248" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="I19"><circle cx="226" cy="578" r="6.4" class="supply"/><circle cx="226" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="J19"><circle cx="204" cy="578" r="6.4" class="pair"/><circle cx="204" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="K19"><circle cx="182" cy="578" r="6.4" class="pair"/><circle cx="182" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="L19"><circle cx="160" cy="578" r="6.4" class="ground"/><circle cx="160" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="M19"><circle cx="138" cy="578" r="6.4" class="supply"/><circle cx="138" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="N19"><circle cx="116" cy="578" r="6.4" class="pair"/><circle cx="116" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="O19"><circle cx="94" cy="578" r="6.4" class="pair"/><circle cx="94" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="P19"><circle cx="72" cy="578" r="6.4" class="supply"/><circle cx="72" cy="578" r="2.8" class="drill"/></g>
+    <g data-hole="A20"><circle cx="402" cy="600" r="6.4" class="supply"/><circle cx="402" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="B20"><circle cx="380" cy="600" r="6.4" class="ground"/><circle cx="380" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="C20"><circle cx="358" cy="600" r="6.4" class="ground"/><circle cx="358" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="D20"><circle cx="336" cy="600" r="6.4" class="ground"/><circle cx="336" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="E20"><circle cx="314" cy="600" r="6.4" class="ground"/><circle cx="314" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="F20"><circle cx="292" cy="600" r="6.4" class="ground"/><circle cx="292" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="G20"><circle cx="270" cy="600" r="6.4" class="ground"/><circle cx="270" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="H20"><circle cx="248" cy="600" r="6.4" class="ground"/><circle cx="248" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="I20"><circle cx="226" cy="600" r="6.4" class="ground"/><circle cx="226" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="J20"><circle cx="204" cy="600" r="6.4" class="ground"/><circle cx="204" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="K20"><circle cx="182" cy="600" r="6.4" class="ground"/><circle cx="182" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="L20"><circle cx="160" cy="600" r="6.4" class="ground"/><circle cx="160" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="M20"><circle cx="138" cy="600" r="6.4" class="ground"/><circle cx="138" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="N20"><circle cx="116" cy="600" r="6.4" class="ground"/><circle cx="116" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="O20"><circle cx="94" cy="600" r="6.4" class="ground"/><circle cx="94" cy="600" r="2.8" class="drill"/></g>
+    <g data-hole="P20"><circle cx="72" cy="600" r="6.4" class="supply"/><circle cx="72" cy="600" r="2.8" class="drill"/></g>
+    <g id="W1" data-pads="F5 H5">
+      <line x1="292" y1="270" x2="248" y2="270" class="wire-outline jumper"/><line x1="292" y1="270" x2="248" y2="270" class="jumper"/>
+      <circle cx="292" cy="270" r="3.3" class="pin"/><circle cx="248" cy="270" r="3.3" class="pin"/>
+      <text x="270" y="260" class="wire-label" text-anchor="middle">W1</text></g>
+    <g id="W2" data-pads="I2 K2">
+      <line x1="226" y1="204" x2="182" y2="204" class="wire-outline jumper"/><line x1="226" y1="204" x2="182" y2="204" class="jumper"/>
+      <circle cx="226" cy="204" r="3.3" class="pin"/><circle cx="182" cy="204" r="3.3" class="pin"/>
+      <text x="204" y="195" class="wire-label" text-anchor="middle">W2</text></g>
+    <g id="W3" data-pads="O4 C6">
+      <path d="M 94 248 L 138 281 H 301 L 358 292" class="wire-outline jumper" fill="none"/><path d="M 94 248 L 138 281 H 301 L 358 292" class="jumper" fill="none"/>
+      <circle cx="94" cy="248" r="3.3" class="solder-joint"/><circle cx="358" cy="292" r="3.3" class="pin"/>
+      <text x="195" y="269" class="wire-label" text-anchor="middle">W3</text></g>
+    <g id="W4" data-pads="N7 K9">
+      <line x1="116" y1="314" x2="182" y2="358" class="wire-outline jumper"/><line x1="116" y1="314" x2="182" y2="358" class="jumper"/>
+      <circle cx="116" cy="314" r="3.3" class="pin"/><circle cx="182" cy="358" r="3.3" class="pin"/>
+      <text x="164" y="336" class="wire-label" text-anchor="middle">W4</text></g>
+    <g id="B1" data-pads="B6 B7">
+      <line x1="380" y1="292" x2="380" y2="314" class="wire-outline bridge"/><line x1="380" y1="292" x2="380" y2="314" class="bridge"/>
+      <circle cx="380" cy="292" r="3.3" class="pin"/><circle cx="380" cy="314" r="3.3" class="pin"/>
+      <text x="395" y="307" class="wire-label" text-anchor="middle">B1</text></g>
+    <g id="B2" data-pads="B8 B9">
+      <line x1="380" y1="336" x2="380" y2="358" class="wire-outline bridge"/><line x1="380" y1="336" x2="380" y2="358" class="bridge"/>
+      <circle cx="380" cy="336" r="3.3" class="pin"/><circle cx="380" cy="358" r="3.3" class="pin"/>
+      <text x="395" y="351" class="wire-label" text-anchor="middle">B2</text></g>
+    <g id="B3" data-pads="O6 O7">
+      <line x1="94" y1="292" x2="94" y2="314" class="wire-outline bridge"/><line x1="94" y1="292" x2="94" y2="314" class="bridge"/>
+      <circle cx="94" cy="292" r="3.3" class="pin"/><circle cx="94" cy="314" r="3.3" class="pin"/>
+      <text x="109" y="307" class="wire-label" text-anchor="middle">B3</text></g>
+    <g id="B4" data-pads="O8 O9">
+      <line x1="94" y1="336" x2="94" y2="358" class="wire-outline bridge"/><line x1="94" y1="336" x2="94" y2="358" class="bridge"/>
+      <circle cx="94" cy="336" r="3.3" class="pin"/><circle cx="94" cy="358" r="3.3" class="pin"/>
+      <text x="109" y="351" class="wire-label" text-anchor="middle">B4</text></g>
+  </g>
+  <circle cx="68" cy="704" r="4.2" class="wire-pad"/><text x="80" y="709" class="legend" text-anchor="start">Wire connection</text>
+  <line x1="221" y1="704" x2="244" y2="704" class="track supply"/><text x="254" y="709" class="legend" text-anchor="start">3.3 V copper</text>
+  <line x1="359" y1="704" x2="382" y2="704" class="track ground"/><text x="392" y="709" class="legend" text-anchor="start">GND copper</text>
+  <line x1="493" y1="704" x2="516" y2="704" class="track pair"/><text x="526" y="709" class="legend" text-anchor="start">Copper pair</text>
+  <line x1="625" y1="704" x2="648" y2="704" class="jumper"/><text x="658" y="709" class="legend" text-anchor="start">Insulated jumper</text>
+  <line x1="791" y1="704" x2="814" y2="704" class="bridge"/><text x="824" y="709" class="legend" text-anchor="start">Tinned-wire bridge</text>
+</svg>

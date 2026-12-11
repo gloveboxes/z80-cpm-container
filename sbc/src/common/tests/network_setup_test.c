@@ -52,6 +52,32 @@ int z80_env_snapshot_save(const uint8_t *data, size_t length) {
 }
 uint64_t z80_service_millis(void) { return 0; }
 
+static z80_chat_models_state_t models_state_value;
+static const char *listed[Z80_CHAT_MODELS_MAX];
+static size_t listed_count;
+static bool listed_truncated;
+static const char *listed_error = "";
+static char models_server[16];
+static unsigned models_starts, models_cancels;
+void z80_chat_models_start(const char *server) {
+  assert(strlen(server) < sizeof(models_server));
+  strcpy(models_server, server);
+  listed_count = 0;
+  models_state_value = Z80_CHAT_MODELS_WAITING;
+  ++models_starts;
+}
+void z80_chat_models_cancel(void) {
+  ++models_cancels;
+  models_state_value = Z80_CHAT_MODELS_IDLE;
+}
+z80_chat_models_state_t z80_chat_models_state(void) { return models_state_value; }
+size_t z80_chat_model_count(void) { return listed_count; }
+const char *z80_chat_model(size_t index) {
+  return index < listed_count ? listed[index] : NULL;
+}
+bool z80_chat_models_truncated(void) { return listed_truncated; }
+const char *z80_chat_models_error(void) { return listed_error; }
+
 static void service(void) {
   on_core1 = true;
   z80_network_setup_core1_service();
@@ -82,83 +108,116 @@ static void expect_value(const char *key, const char *expected) {
   assert(!strcmp(value, expected));
 }
 
+/* Completes the wizard's model fetch, as the chat network service would. */
+static void models_done(z80_chat_models_state_t state, size_t count,
+                        bool truncated, const char *error) {
+  static const char *names[] = {"llama3.2:latest", "phi4-mini:3.8b"};
+  assert(step == SETUP_FETCHING && count <= 2);
+  for (size_t i = 0; i < count; ++i)
+    listed[i] = names[i];
+  listed_count = count;
+  listed_truncated = truncated;
+  listed_error = error;
+  models_state_value = state;
+  z80_network_setup_usb_service(true, true);
+  assert(step == SETUP_EDITING && edit_position == 1);
+}
+
 static void restart_shell(void) {
   z80_network_setup_init();
   service();
   open_shell();
 }
 
-static void test_chat_thinking(void) {
-  restart_shell();
-  size_t menu_start = output_length;
+static void test_chat_wizard(void) {
+  open_shell();
+  output_length = 0;
   type("3");
-  assert(strstr(output + menu_start, "7 - configure thinking"));
+  assert(step == SETUP_EDITING &&
+         strstr(output, "Ollama server IPv4 address (port 11434) [not set]: "));
+  type("\r");
+  assert(step == SETUP_EDITING && strstr(output, "address is required"));
+  type("ollama.local\r192.0.2.300\r");
+  assert(step == SETUP_EDITING && edit_position == 0);
+  type("192.0.2.30\r");
+  assert(step == SETUP_FETCHING && !strcmp(models_server, "192.0.2.30"));
+  assert(strstr(output, "Listing models on 192.0.2.30..."));
+  type("x\r");
+  z80_network_setup_usb_service(true, true);
+  assert(step == SETUP_FETCHING);
+  output_length = 0;
+  models_done(Z80_CHAT_MODELS_READY, 2, false, "");
+  assert(strstr(output, "Models on 192.0.2.30:\n   1 - llama3.2:latest\n"
+                        "   2 - phi4-mini:3.8b\n"));
+  assert(strstr(output, "Model number or name [not set]: "));
   unsigned before = writes;
-  type("7yes\r1\rfalsex\rdefaultx\r");
-  assert(step == SETUP_EDITING && writes == before && !changed);
-  assert(strstr(output + menu_start, "Invalid value or length"));
-  type("\0337true\033");
-  assert(step == SETUP_MENU && writes == before && !changed);
-
-  const char *choices[] = {"false", "true", "default"};
-  for (unsigned i = 0; i < sizeof(choices) / sizeof(choices[0]); ++i) {
-    type("7");
-    type(choices[i]);
-    type("\r\n");
-    finish();
-    expect_value("CHAT_THINK", choices[i]);
-    assert(changed);
-    size_t show_start = output_length;
-    type("s");
-    char expected[32];
-    snprintf(expected, sizeof(expected), "CHAT_THINK: %s", choices[i]);
-    assert(strstr(output + show_start, expected));
-    type("qq");
-    assert(z80_network_setup_reboot_requested());
-    restart_shell();
-    expect_value("CHAT_THINK", choices[i]);
-    show_start = output_length;
-    type("s");
-    assert(strstr(output + show_start, expected));
-    type("3");
-  }
-
-  before = writes;
-  type("7\r\n");
+  type("3\r0\r");
+  assert(step == SETUP_EDITING && edit_position == 1);
+  type("2\r");
+  assert(strstr(output, "[config] Model: phi4-mini:3.8b"));
+  type("0\r1024\rnan\r2.1\r1e0\r0.7\r\n");
+  assert(writes == before);
   finish();
-  assert(!changed && writes == before);
-  expect_value("CHAT_THINK", "default");
-  type("qq");
-  assert(!z80_network_setup_reboot_requested());
+  expect_value("CHAT_SERVER_IP", "192.0.2.30");
+  expect_value("CHAT_MODEL", "phi4-mini:3.8b");
+  expect_value("CHAT_MAX_TOKENS", "1024");
+  expect_value("CHAT_TEMPERATURE", "0.7");
+  /* Chat settings are read per request: saving them needs no reboot. */
+  assert(!changed && strstr(output, "Settings saved in ENV. No reboot required."));
 
-  open_shell();
-  type("37-\r\n");
+  output_length = 0;
+  type("3\r");
+  assert(step == SETUP_FETCHING && models_starts == 2);
+  models_done(Z80_CHAT_MODELS_FAILED, 0, false, "Cannot connect to the Ollama server");
+  assert(strstr(output, "Cannot list models: Cannot connect to the Ollama "
+                        "server. Type the model name."));
+  assert(strstr(output, "Model [phi4-mini:3.8b]: "));
+  type("1\r");
+  assert(step == SETUP_EDITING && edit_position == 1);
+  type("\r\rdefault\r\n");
   finish();
+  expect_value("CHAT_MODEL", "phi4-mini:3.8b");
+  expect_value("CHAT_TEMPERATURE", "default");
+
+  output_length = 0;
+  type("3\r");
+  models_done(Z80_CHAT_MODELS_READY, 0, false, "");
+  assert(strstr(output, "No models installed; run 'ollama pull <model>'"));
+  type("\033");
+  assert(step == SETUP_MENU && menu == MENU_MAIN);
+  unsigned cancels = models_cancels;
+  type("3\r\033");
+  assert(step == SETUP_MENU && models_cancels == cancels + 1);
+  type("3\r");
+  z80_network_setup_request();
+  assert(models_cancels == cancels + 2);
+  finish();
+
+  output_length = 0;
+  type("3\r");
+  models_done(Z80_CHAT_MODELS_READY, 2, true, "");
+  assert(strstr(output, "More models are installed"));
+  type("qwen3:8b\r\r-\r\n");
+  finish();
+  expect_value("CHAT_MODEL", "qwen3:8b");
   char value[256];
-  assert(!environment_io_get("CHAT_THINK", value, sizeof(value)));
-  assert(changed);
-  restart_shell();
-  assert(!environment_io_get("CHAT_THINK", value, sizeof(value)));
-  type("37\r\n");
-  before = writes;
+  assert(!environment_io_get("CHAT_TEMPERATURE", value, sizeof(value)));
+  type("3\r");
+  models_done(Z80_CHAT_MODELS_READY, 1, false, "");
+  type("my model\r2\r");
+  assert(step == SETUP_EDITING && edit_position == 1);
+  type("1\r512\r0.7\r\n");
   finish();
-  assert(!changed && writes == before);
-  type("7true\r\n");
-  finish();
-  restart_shell();
-  type("37false\r\n");
-  write_error = -3;
-  size_t failure_start = output_length;
-  finish();
-  assert(!settings_loaded && !changed);
-  assert(strstr(output + failure_start, "FAIL: ENV status=-3"));
-  expect_value("CHAT_THINK", "true");
-  write_error = 0;
+  expect_value("CHAT_MODEL", "llama3.2:latest");
+  type("3\r");
+  z80_network_setup_usb_service(false, true);
+  assert(!z80_network_setup_active() && models_cancels == cancels + 3);
   open_shell();
-  type("37false\r\n");
+  type("3\r");
+  models_done(Z80_CHAT_MODELS_READY, 2, false, "");
+  type("2\r1024\r\r\n");
   finish();
-  expect_value("CHAT_THINK", "false");
-  assert(changed);
+  assert(!changed);
 }
 
 int main(void) {
@@ -205,33 +264,8 @@ int main(void) {
   type("qq");
   assert(!z80_network_setup_active() && !z80_network_setup_reboot_requested());
 
-  open_shell();
-  type("3");
-  type("1Fake-OpenAI-Secret\r\n");
-  finish();
-  expect_value("CHAT_PROVIDER", "openai");
-  expect_value("CHAT_OPENAI_KEY", "Fake-OpenAI-Secret");
-  assert(!strstr(output, "Fake-OpenAI-Secret"));
-  type("2https://bad.example:65536/v1/chat/completions\r");
-  assert(step == SETUP_EDITING);
-  type("http://192.0.2.20:11434/v1/chat/completions\r\n");
-  finish();
-  expect_value("CHAT_PROVIDER", "compatible");
-  expect_value("CHAT_ENDPOINT", "http://192.0.2.20:11434/v1/chat/completions");
-  expect_value("CHAT_OPENAI_KEY", "Fake-OpenAI-Secret");
-  type("3\r\n");
-  finish();
-  expect_value("CHAT_PROVIDER", "ollama");
-  type("4phi4-mini:3.8b\r\n");
-  finish();
-  type("50\r1024\r\n");
-  finish();
-  type("6nan\r2.1\r0.7\r\n");
-  finish();
-  expect_value("CHAT_MODEL", "phi4-mini:3.8b");
-  expect_value("CHAT_MAX_TOKENS", "1024");
-  expect_value("CHAT_TEMPERATURE", "0.7");
-  type("q4cWeatherSecret\r\nlat=91&lon=0\r");
+  test_chat_wizard();
+  type("4cWeatherSecret\r\nlat=91&lon=0\r");
   assert(step == SETUP_EDITING && edit_position == 1);
   type("lat=-33.8&lon=151.2\r\nkelvin\rmetric\r\n");
   finish();
@@ -254,8 +288,8 @@ int main(void) {
   type("q5c-\r\n");
   finish();
   assert(!environment_io_get("TZ", value, sizeof(value)));
-  type("q3");
-  type("4");
+  type("q3\r");
+  models_done(Z80_CHAT_MODELS_READY, 2, false, "");
   unsigned before = writes;
   for (unsigned i = 0; i < 256; ++i)
     type("x");
@@ -264,10 +298,7 @@ int main(void) {
   type("Discarded\033");
   assert(step == SETUP_MENU && writes == before);
   expect_value("CHAT_MODEL", "phi4-mini:3.8b");
-  type("1-\r");
-  finish();
-  assert(!environment_io_get("CHAT_OPENAI_KEY", value, sizeof(value)));
-  type("q1u");
+  type("1u");
   finish();
   assert(!z80_network_config());
   expect_value("OWM_KEY", "WeatherSecret");
@@ -332,39 +363,24 @@ int main(void) {
   finish();
   assert(strlen(z80_network_config()->ssid) == 32);
   assert(strlen(z80_network_config()->password) == 64);
-  type("q3");
-  type("1");
-  for (unsigned i = 0; i < 255; ++i)
-    type("k");
-  type("\r\n");
-  finish();
-  assert(environment_io_get("CHAT_OPENAI_KEY", value, sizeof(value)));
-  assert(strlen(value) == 255);
-  type("1");
-  before = writes;
-  for (unsigned i = 0; i < 256; ++i)
-    type("z");
-  type("\r\n");
-  assert(step == SETUP_EDITING && writes == before);
+  type("q3\r");
+  models_done(Z80_CHAT_MODELS_READY, 2, false, "");
+  for (unsigned i = 0; i < 65; ++i)
+    type("m");
+  type("\r");
+  assert(step == SETUP_EDITING && edit_position == 1);
   type("\033");
-  type("4");
+  type("3\r");
+  models_done(Z80_CHAT_MODELS_READY, 2, false, "");
   for (unsigned i = 0; i < 64; ++i)
     type("m");
-  type("\r\n");
+  type("\r\r\r\n");
   finish();
   assert(environment_io_get("CHAT_MODEL", value, sizeof(value)));
   assert(strlen(value) == 64);
-  type("61.0\r\n");
-  finish();
-  type("6-\r\n");
-  finish();
-  assert(!environment_io_get("CHAT_TEMPERATURE", value, sizeof(value)));
-  assert(!valid_value(TEMPERATURE, "1e0"));
   assert(valid_value(TEMPERATURE, "0") && valid_value(TEMPERATURE, "2"));
-  assert(!valid_value(ENDPOINT, "http://host/v1/chat/completions#fragment"));
-  assert(!valid_value(ENDPOINT, "http://host:0/v1/chat/completions"));
-  assert(valid_value(ENDPOINT, "http://host:65535/v1/chat/completions"));
-  test_chat_thinking();
-  puts("PASS: unified config menus, literal ENV persistence, validation, secrets, "
-       "cancel/disconnect, partial failures and changed-only reboot requests");
+  assert(!valid_value(MODEL, "my model"));
+  puts("PASS: unified config menus, Ollama chat wizard, literal ENV persistence, "
+       "validation, secrets, cancel/disconnect, partial failures and "
+       "changed-only reboot requests");
 }

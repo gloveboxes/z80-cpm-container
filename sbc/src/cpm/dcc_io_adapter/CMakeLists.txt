@@ -21,7 +21,6 @@ set(ADAPTER_SOURCES
     src/dcc_debug_terminal_input.c
     src/sbc_disk.c
     host/PortDrivers/io_ports.c
-    host/PortDrivers/host_chat_io.c
     host/PortDrivers/environment_io.c
     host/PortDrivers/host_files_io.c
     host/PortDrivers/host_http_io.c

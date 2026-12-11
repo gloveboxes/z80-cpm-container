@@ -10,6 +10,7 @@ enum { IPADDR_TYPE_V4 = 0, TCP_WRITE_FLAG_COPY = 1 };
 struct ip_addr_t { uint32_t address; };
 struct pbuf { const void *payload; u16_t tot_len; pbuf *next = nullptr; };
 struct altcp_tls_config {};
+struct altcp_tls_session { int id; };
 struct altcp_pcb {
   void *arg;
   err_t (*recv)(void *, altcp_pcb *, pbuf *, err_t);
@@ -21,6 +22,10 @@ struct altcp_pcb {
 altcp_tls_config *altcp_tls_create_config_client(const u8_t *, size_t);
 altcp_pcb *altcp_tls_new(altcp_tls_config *, u8_t);
 void *altcp_tls_context(altcp_pcb *);
+void altcp_tls_init_session(altcp_tls_session *);
+err_t altcp_tls_get_session(altcp_pcb *, altcp_tls_session *);
+err_t altcp_tls_set_session(altcp_pcb *, altcp_tls_session *);
+void altcp_tls_free_session(altcp_tls_session *);
 void altcp_arg(altcp_pcb *, void *);
 void altcp_recv(altcp_pcb *, err_t (*)(void *, altcp_pcb *, pbuf *, err_t));
 void altcp_err(altcp_pcb *, void (*)(void *, err_t));

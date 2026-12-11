@@ -4,6 +4,10 @@
 
 This standalone board uses a **Pimoroni Pico Plus 2 W**, socketed ATtiny85, 8 ohm / 0.25 W dynamic speaker with a current-limited transistor driver, bypass capacitors and a RESET pull-up. The OLED module supplies the I2C pull-ups. **No ISP wires.** The [Pico test](main.c) sends sound commands and reads status; it cannot program the ATtiny85. Neither board is the Z80 supervisor.
 
+## HP9556 soldered build
+
+Use the parts list, schematic and jumper positions in the [HP9556 KiCad project](../../../hardware/kicad-hp9556-speaker/README.md) to assemble the driver on half a Jaycar HP9556. Use the Pico power and I2C pin assignments below. The parts list and driver wiring on this page cover the breadboard build.
+
 ## Parts list
 
 | Quantity | Part | Purpose |
@@ -13,11 +17,12 @@ This standalone board uses a **Pimoroni Pico Plus 2 W**, socketed ATtiny85, 8 oh
 | 1 | DIP-8 socket | ATtiny85 socket |
 | 1 | 3.3 V I2C OLED module with SDA/SCL pull-ups | Shared bus pull-ups; no additional I2C resistors |
 | 1 | 8 ohm, 0.25 W dynamic speaker | Sound output |
-| 1 | 2N3904 NPN transistor | Speaker driver |
-| 1 | 1N4148 diode | Flyback protection |
-| 1 | 200 ohm resistor, 0.25 W, 5% or better | Speaker current limit |
-| 1 | 1 kohm resistor, 0.25 W | Transistor base resistor |
-| 2 | 10 kohm resistors, 0.25 W | One RESET pull-up; one transistor base pull-down |
+| 1 | 2N3904 NPN transistor, TO-92 | Speaker switch |
+| 1 | UF4004 diode, DO-41 | Flyback protection |
+| 1 | 47 ohm resistor, 0.5 W, 5% or better | Speaker current limit |
+| 1 | 100 ohm linear wirewound potentiometer, 1 W or more | Series volume control, rated for at least 81 mA through the wiper and track |
+| 1 | 220 ohm resistor, 0.25 W, 5% or better | Series base resistor |
+| 2 | 10 kohm resistors, 0.25 W | RESET pull-up and transistor base pull-down |
 | 2 | 100 nF ceramic capacitors, rated at least 10 V | One at ATtiny85 pins 8/4; one at driver supply |
 | 1 | 10 uF electrolytic capacitor, rated at least 10 V | Driver supply reservoir; positive lead to +3.3 V |
 | As needed | Breadboard and jumper wires | Connections and common ground |
@@ -32,7 +37,7 @@ Power from this Pico's USB only. Use **3.3 V**, never USB VBUS or 5 V, for the t
 | --- | --- | --- |
 | 4 | GND | Pico GND, physical pin 18 |
 | 5 | PB0 / SDA | Pico GP20, physical pin 26 |
-| 6 | PB1 / OC1A | 1 kohm to 2N3904 base; see speaker driver below |
+| 6 | PB1 / OC1A | Through 220 ohms to the 2N3904 base |
 | 7 | PB2 / SCL | Pico GP21, physical pin 27 |
 | 8 | VCC | Pico 3V3(OUT), physical pin 36 |
 | 1 <-> 8 | RESET pull-up | 10 kohm |
@@ -46,27 +51,24 @@ Keep the flashing board off and separate. Do not join the boards' supply rails. 
 
 ### Current-limited dynamic speaker driver
 
-The speaker is a miniature electrodynamic (moving-coil) unit with a copper voice coil, permanent magnet, transparent Mylar (PET) diaphragm and blue plastic frame. Its specifications are **8 ohm nominal impedance, 0.25 W (250 mW) power rating**, with soldered wire leads.
-
-Use a 2N3904 NPN transistor and a 1N4148 flyback diode to drive it as wired below. This is a conservative low-volume switching driver, not a 0.25 W audio amplifier. All power and pull-ups are **3.3 V**; do not connect the speaker branch to 5 V or USB VBUS.
+The **3.3 V** driver switches an **8 ohm, 0.25 W** dynamic speaker with a 2N3904 NPN transistor. The fixed 47 ohm resistor limits current at every volume setting. The UF4004 clamps the collector voltage when the transistor switches off.
 
 | Part / terminal | Connection |
 | --- | --- |
-| ATtiny85 PB1, physical pin 6 | Through 1 kohm to transistor base (B) |
-| Base pull-down | 10 kohm between base (B) and emitter (E) |
-| Transistor emitter (E) | Common GND |
-| Transistor collector (C) | Speaker negative (-) |
-| Speaker positive (+) | Through **200 ohm, 0.25 W, 5% or better** to +3.3 V |
-| 1 x 1N4148 diode | Unbanded anode to collector / speaker negative (-); banded cathode to +3.3 V, **supply side of the 200 ohm resistor** |
-| Driver supply bypass | 100 nF ceramic plus 10 uF across +3.3 V and GND, close to the driver; electrolytic positive to +3.3 V |
+| 2N3904 base (B) | Through 220 ohms to ATtiny85 PB1, physical pin 6. Fit 10 kohm from base to emitter to hold the switch off at reset. |
+| 2N3904 emitter (E) | Common GND |
+| 2N3904 collector (C) | Speaker negative (-) and UF4004 unbanded anode |
+| Speaker positive (+) | Pot wiper tied to one outer terminal. Connect the remaining outer terminal through the **47 ohm, 0.5 W** resistor to +3.3 V. |
+| UF4004 banded cathode | +3.3 V, on the supply side of the 47 ohm resistor. Keep diode leads short. |
+| Driver supply bypass | 100 nF ceramic and 10 uF in parallel across +3.3 V and GND close to the driver. Electrolytic positive goes to +3.3 V. |
 
-The diode clamps the entire resistor/speaker branch when the transistor turns off. Keep its wires short. **The 200 ohm resistor is mandatory**: the 1 kohm base resistor limits ATtiny85 output current, not speaker current. The base pull-down holds the transistor off while PB1 is an input at reset. Retain the separate 100 nF ATtiny85 supply bypass.
+The onsemi 2N3904 TO-92 uses **pin 1 emitter, pin 2 base, pin 3 collector**. Check the package drawing for the transistor you fit. The UF4004 band marks its cathode. [2N3904 datasheet](https://www.onsemi.com/download/data-sheet/pdf/2n3904-d.pdf) · [UF4004 datasheet](https://www.vishay.com/docs/88755/uf4001.pdf)
 
-For the [onsemi 2N3904, TO-92](https://www.onsemi.com/download/data-sheet/pdf/2n3904-d.pdf), pins are **1 emitter, 2 base, 3 collector**. Verify the package drawing and manufacturer of the actual part before wiring; do not assume every transistor's flat-face lead order. The [Vishay 1N4148](https://www.vishay.com/docs/81857/1n4148.pdf) has a cathode band.
+At 3.3 V with the pot at minimum resistance and an 8 ohm load, the calculated on-current is about **55 mA** assuming a 0.3 V collector-emitter drop. The 220 ohm resistor supplies base drive from PB1. The onsemi saturation specification of 0.3 V applies at 50 mA collector current and 5 mA base current. Verify the collector voltage with the fitted transistor at full volume. [2N3904 electrical characteristics](https://www.onsemi.com/download/data-sheet/pdf/2n3904-d.pdf#page=2) · [ATtiny85 output characteristics](https://ww1.microchip.com/downloads/en/devicedoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf#page=161)
 
-Calculated at 3.3 V, treating the speaker as 8 ohm and neglecting transistor drop, on-current is about **16 mA** and continuous speaker heating about **2 mW**. Even at 3.6 V, with the 200 ohm resistor at -5% tolerance and the speaker shorted, branch current is limited to about **19 mA** and resistor dissipation to **69 mW**. These bounds do not depend on transistor gain or PWM duty cycle; the speaker's impedance varies with frequency. Actual loudness, rail noise and transistor switching require bench checks. Do not reduce the series resistance to increase volume; use a suitable 3.3 V audio amplifier for higher output.
+At 3.6 V with the speaker shorted and the 47 ohm resistor at its −5% tolerance limit, the calculated upper bounds are **81 mA** branch current and **0.29 W** in the fixed resistor. Use the 0.5 W resistor and check the pot's wiper and track ratings for series operation.
 
-Hardware PWM stays on **PB1 / physical pin 6**. PB3 / physical pin 2 is unconnected and has no hardware PWM output. No firmware change is required for this driver. With power off, check resistance, diode polarity and transistor terminals before connecting USB.
+Before applying power, check diode polarity, transistor terminals and series resistance. Start with the pot at maximum resistance. Check the 3.3 V rail and collector waveform while playing a tone, then repeat at minimum pot resistance with the other 3.3 V loads active. Aim for **0.4 V or less** at the collector during the on portion of each pulse.
 
 ## Running the test
 

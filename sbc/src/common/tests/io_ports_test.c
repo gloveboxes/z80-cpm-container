@@ -699,23 +699,24 @@ static void test_led(void) {
 }
 
 static unsigned chat_starts, chat_cancels;
-static bool start_chat(const z80_chat_endpoint_t *endpoint, const char *json,
-                        size_t length) {
-  assert(!endpoint->https && endpoint->port == 11434);
-  assert(strcmp(endpoint->host, "192.168.1.26") == 0);
-  assert(strcmp(endpoint->path, "/v1/chat/completions") == 0);
-  assert(!endpoint->key[0]);
-  assert(length == 2 && memcmp(json, "{}", 2) == 0);
+static bool start_chat(const char *address, const char *header,
+                       size_t header_length, const char *body,
+                       size_t body_length, uint32_t timeout_ms) {
+  assert(strcmp(address, "192.168.1.26") == 0);
+  assert(header_length == strlen(header));
+  assert(strncmp(header, "POST /v1/chat/completions HTTP/1.1\r\n"
+                         "Host: 192.168.1.26:11434\r\n", 62) == 0);
+  assert(strstr(header, "Content-Length: 2\r\n\r\n"));
+  assert(!strstr(header, "Authorization"));
+  assert(body_length == 2 && memcmp(body, "{}", 2) == 0);
+  assert(timeout_ms == 120000);
   ++chat_starts;
   return true;
 }
 static void cancel_chat(void) { ++chat_cancels; }
 
 static void test_chat_port_abi(void) {
-  cli("CHAT_PROVIDER=compatible", IO_SERVICE_RESPONSE_READY);
-  cli("CHAT_ENDPOINT=http://192.168.1.26:11434/v1/chat/completions",
-      IO_SERVICE_RESPONSE_READY);
-  cli("-I CHAT_OPENAI_KEY=dummy-never-forwarded", IO_SERVICE_RESPONSE_READY);
+  cli("CHAT_SERVER_IP=192.168.1.26", IO_SERVICE_RESPONSE_READY);
   z80_chat_init(start_chat, cancel_chat);
   z80_chat_network_poll(true, 1);
   uint8_t operation[] = {0, 0, 1};

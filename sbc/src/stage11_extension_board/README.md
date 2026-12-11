@@ -20,7 +20,7 @@ See the [command protocol](test_ATTiny85/README.md#command-protocol-and-timers).
 | Board | Guide | Fitted hardware |
 | --- | --- | --- |
 | Flashing | [Flash the ATtiny85](flash_ATTiny85/README.md) | Pico 2 W, ATtiny85 socket, ISP wires, RESET pull-up and bypass capacitor. No speaker or I2C wiring. |
-| Testing | [Test the flashed ATtiny85](test_ATTiny85/README.md) | Pimoroni Pico Plus 2 W, ATtiny85 socket, I2C/RESET pull-ups, bypass capacitors and 8 ohm speaker with current-limited 2N3904 driver and flyback diode. PB3/PB4 unconnected. No ISP wiring. |
+| Testing | [Test the flashed ATtiny85](test_ATTiny85/README.md) | Pimoroni Pico Plus 2 W, ATtiny85 socket, I2C/RESET pull-ups, bypass capacitors and 8 ohm speaker with a current-limited 2N3904 driver and volume pot. PB3/PB4 unconnected. No ISP wiring. |
 
 Both boards use **3.3 V** from their own Pico and common ground within that
 board. Each socket needs its own 100 nF capacitor between ATtiny85 pins
