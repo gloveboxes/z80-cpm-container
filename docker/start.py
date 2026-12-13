@@ -120,20 +120,28 @@ def main():
         "-p", f"127.0.0.1:{args.web_port}:8080",
         "-p", f"127.0.0.1:{args.sound_port}:8766",
         "-p", f"127.0.0.1:{args.console_port}:8767",
+        "--env", "ALTAIR_DISKS_DIR=/opt/altair/disks",
     ]
     if disks:
         options += ["--mount", f"type=bind,source={disks},target=/opt/altair/disks"]
     if sbc_root is not None:
-        options += ["--mount", f"type=bind,source={sbc_root},target=/opt/sbc-source,readonly",
-                    "--env", "Z80_CPM_SBC_ROOT=/opt/sbc-source"]
+        options += [
+            "--mount", f"type=bind,source={ROOT},target=/opt/altair-live,readonly",
+            "--mount", f"type=bind,source={sbc_root},target=/opt/sbc-source,readonly",
+            "--env", "Z80_CPM_SBC_ROOT=/opt/sbc-source",
+            "--env", "ALTAIR_SBC_BUILD_DIR=/opt/altair/build-live",
+            "--entrypoint", "python3",
+        ]
     options.append(IMAGE)
+    if sbc_root is not None:
+        options.append("/opt/altair-live/docker/server.py")
     shim = None
     started = False
     try:
         command(*options)
         started = True
         url = f"http://127.0.0.1:{args.web_port}/"
-        deadline = time.monotonic() + 30
+        deadline = time.monotonic() + 120
         while True:
             if container_state(name) != "running":
                 command("container", "logs", name)

@@ -32,7 +32,7 @@ def command(*args: str) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
 
 
-def build_host(audio: bool) -> tuple[Path, Path]:
+def build_host(audio: bool, speaker_audio_source: Path | None = None) -> tuple[Path, Path]:
     output = BUILD / "bin"
     output.mkdir(parents=True, exist_ok=True)
     output_options = [
@@ -43,11 +43,14 @@ def build_host(audio: bool) -> tuple[Path, Path]:
     ]
     host_build = BUILD / "host"
     adapter_build = BUILD / "adapter"
-    command("cmake", "-S", str(CPM / "z80_debug_host"), "-B", str(host_build),
+    command("cmake", "-S", str(ROOT / "sbc" / "src" / "cpm" / "z80_debug_host"),
+            "-B", str(host_build),
             "-DZ80_DEBUG_HOST_BUILD_EXAMPLES=OFF", *output_options)
     command("cmake", "--build", str(host_build), "--config", "Release")
     command("cmake", "-S", str(CPM / "dcc_io_adapter"), "-B", str(adapter_build),
             "-DBUILD_TESTING=OFF", f"-DZ80SBC_SPEAKER_AUDIO={'ON' if audio else 'OFF'}",
+            *([f"-DZ80SBC_SPEAKER_AUDIO_SOURCE={speaker_audio_source.resolve()}"]
+              if speaker_audio_source else []),
             *output_options)
     command("cmake", "--build", str(adapter_build), "--config", "Release")
     host = output / ("z80-debug-host.exe" if os.name == "nt" else "z80-debug-host")

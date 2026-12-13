@@ -38,8 +38,9 @@ Drive A boot tracks and
 `AUTORUN.COM` are refreshed on startup. Stop the emulator before modifying
 mounted disks. `--web-port`, `--sound-port`, and `--console-port` select
 different localhost ports. `--skip-build` reuses the locally built image.
-Pass `--sbc-root /absolute/path/to/SBC` to build CP/M and BIOS from a
-read-only SBC checkout instead of the image's bundled sources.
+Pass `--sbc-root /absolute/path/to/SBC` to build CP/M, BIOS, the debug adapter
+and its service backends from a read-only SBC checkout instead of the image's
+bundled sources. The launcher rebuilds the current adapter when CP/M starts.
 
 ## VS Code C debugging
 

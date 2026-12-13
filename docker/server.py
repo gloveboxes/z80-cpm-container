@@ -201,6 +201,10 @@ async def terminal(request):
 def main():
     runner.DISKS = Path(os.environ.get("ALTAIR_DISKS_DIR", ROOT / "disks")).resolve()
     runner.BUILD = Path(os.environ.get("ALTAIR_SBC_BUILD_DIR", ROOT / "build"))
+    if os.environ.get("Z80_CPM_SBC_ROOT"):
+        runner.build_host(
+            False, speaker_audio_source=ROOT / "docker" / "speaker_stream.c"
+        )
     app = web.Application()
     app["machine"] = {"image": runner.prepare_images()}
     app.on_startup.append(start_machine)
