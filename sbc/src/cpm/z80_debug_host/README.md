@@ -64,9 +64,9 @@ cmake --build build/cpm/z80_debug_host
 ```
 
 `--bank1-image FILE` loads a 64 KiB bank-1 image (built by
-`build_images.build_bank1_image`) and makes bank 1 available, as the firmware
-does after loading it; with `--direct-loader` the payload then runs banked.
-Without it, port 7 reports no bank 1 and bank selection is ignored. The MI
+`build_images.build_bank1_image`), as the firmware does at boot. The SBC always
+has both banks, so `--direct-loader` and `--sbc-image` require it. Port 7
+selects banks once port 21 activates SBC mode; Altair mode has no banks. The MI
 debugger reads and writes only the active bank.
 
 Run the project end-to-end test with Python 3.10 or newer:

@@ -92,7 +92,7 @@ private:
     bool start_direct_loader(std::string &error);
     bool start_sbc_program(const std::filesystem::path &program,
                            const std::string &arguments, std::string &error);
-    bool prepare_banks(bool banked, std::string &error);
+    bool prepare_banks(std::string &error);
 
     FullCpmOptions options_;
     z80_t cpu_{};

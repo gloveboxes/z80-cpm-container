@@ -14,8 +14,7 @@ extern "C" {
 
 #define SBC_BANK_COUNT 2
 #define SBC_BANK_SIZE 65536
-// IN from the bank port returns this value ORed with the active bank while
-// bank 1 is available, and 0 otherwise.
+// IN from the bank port returns this value ORed with the active bank.
 #define SBC_BANK_STATUS 0xB4
 
 extern uint8_t memory[SBC_BANK_SIZE];
@@ -25,8 +24,6 @@ int sbc_bank_active(void);
 void sbc_bank_select(int bank);
 uint8_t *sbc_bank_view(int bank);
 int sbc_bank_port_matches(uint8_t port);
-void sbc_bank_set_available(int available);
-int sbc_bank_available(void);
 uint8_t sbc_bank_status(void);
 
 #ifdef __cplusplus

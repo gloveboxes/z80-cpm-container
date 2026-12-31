@@ -509,7 +509,7 @@ bool FullCpmHost::start_cpm(const fs::path &boot_drive_a, std::string &error)
         if (!io_adapter_.load(options_.io_adapter, config, error))
             return false;
     }
-    if (!prepare_banks(false, error))
+    if (!prepare_banks(error))
         return false;
     z80_reset(&cpu_, terminal_read_callback, terminal_write_callback,
               sense_switches_callback, &disk_controller_,
@@ -534,6 +534,11 @@ bool FullCpmHost::start_cpm(const fs::path &boot_drive_a, std::string &error)
 
 bool FullCpmHost::start_direct_loader(std::string &error)
 {
+    if (options_.bank1_image.empty())
+    {
+        error = "SBC CP/M requires --bank1-image";
+        return false;
+    }
     std::memset(memory, 0, 64 * 1024);
     interrupt_controller_init();
     if (!options_.io_adapter.empty())
@@ -554,7 +559,7 @@ bool FullCpmHost::start_direct_loader(std::string &error)
         if (!io_adapter_.load(options_.io_adapter, config, error))
             return false;
     }
-    if (!prepare_banks(true, error))
+    if (!prepare_banks(error))
         return false;
     z80_reset(&cpu_, terminal_read_callback, terminal_write_callback,
               sense_switches_callback, &disk_controller_,
@@ -617,17 +622,14 @@ bool FullCpmHost::start_sbc_program(const fs::path &program,
     return false;
 }
 
-// Bank 1 exists only when a verified image was supplied, as on the board:
-// otherwise IN 07h reports no bank and OUT 07h is ignored.
-bool FullCpmHost::prepare_banks(bool banked, std::string &error)
+// The SBC always has both banks. Only an Altair-mode session, which cannot
+// select them, runs without a bank 1 image.
+bool FullCpmHost::prepare_banks(std::string &error)
 {
     sbc_bank_select(0);
     sbc_bank_reset();
-    if (!banked || options_.bank1_image.empty())
-    {
-        sbc_bank_set_available(0);
+    if (options_.bank1_image.empty())
         return true;
-    }
     std::ifstream input(options_.bank1_image, std::ios::binary);
     std::vector<char> image((std::istreambuf_iterator<char>(input)),
                             std::istreambuf_iterator<char>());
@@ -642,7 +644,6 @@ bool FullCpmHost::prepare_banks(bool banked, std::string &error)
         return false;
     }
     std::memcpy(sbc_bank_view(1), image.data(), SBC_BANK_SIZE);
-    sbc_bank_set_available(1);
     return true;
 }
 

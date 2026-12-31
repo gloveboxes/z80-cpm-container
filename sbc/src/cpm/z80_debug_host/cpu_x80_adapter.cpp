@@ -437,7 +437,7 @@ void x80_invoke_in(uint8_t port)
         reg.a = sbc_mode ? cpu->io_port_in_handler(port) : cpu->term_in();
         break;
     case 0x07:
-        reg.a = sbc_bank_status();
+        reg.a = sbc_mode ? sbc_bank_status() : 0x00;
         break;
     case 0xff: // Front panel switches
         reg.a = cpu->sense();
@@ -455,7 +455,7 @@ void x80_invoke_out(uint8_t port)
     z80_t *cpu = g_cpu;
     cpu->cpuStatus |= STATUS_PORT_OUTPUT | STATUS_WRITE_OUTPUT;
 
-    if (sbc_bank_port_matches(port) && sbc_bank_available())
+    if (sbc_mode && sbc_bank_port_matches(port))
         sbc_bank_select(reg.a & 1);
 
     switch (port)

@@ -4,13 +4,11 @@
 
 static uint8_t parked[SBC_BANK_COUNT][SBC_BANK_SIZE];
 static int active;
-static int available = 1;
 
 void sbc_bank_reset(void)
 {
     memset(parked, 0, sizeof(parked));
     active = 0;
-    available = 1;
 }
 
 int sbc_bank_active(void)
@@ -39,17 +37,7 @@ int sbc_bank_port_matches(uint8_t port)
     return (port & 0x17) == 7;
 }
 
-void sbc_bank_set_available(int is_available)
-{
-    available = is_available != 0;
-}
-
-int sbc_bank_available(void)
-{
-    return available;
-}
-
 uint8_t sbc_bank_status(void)
 {
-    return available ? (uint8_t)(SBC_BANK_STATUS | active) : 0;
+    return (uint8_t)(SBC_BANK_STATUS | active);
 }
